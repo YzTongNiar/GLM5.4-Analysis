@@ -12,6 +12,8 @@
 
 **[中文分析报告：Looped Transformer 投机解码方法分析](reports/looped-transformer-decoding-analysis.md)**
 
+**[GLM-5.4 理论加速比分析：LoopSpec、LoopAhead 与 LoopFill](reports/glm5.4-theoretical-speedup-analysis.md)**：结合 GLM-5.4 架构（Loop=2、Prelude 26 层 / Loop 28 层×2 / Coda 24 层及 744B MoE 特性）推导三种方法的理论加速比、Amdahl 上限与工程落地方案。
+
 **[LoopSpec 实验洞察：接受长度、投机步数与停止条件](reports/loopspec-code-insights.md)**：按固定版本源码解释 `accept_len` 公式、逐 cycle 提交、分支复用及 EOS/预算停止，并区分等效长度与实测加速。
 
 **[单页洞察 PPT：LoopFill 投机推理流程](reports/loopfill-speculative-decoding.html)**
@@ -36,6 +38,7 @@ GLM5.4-Analysis/
 ├── README.md
 ├── reports/
 │   ├── looped-transformer-decoding-analysis.md
+│   ├── glm5.4-theoretical-speedup-analysis.md
 │   ├── loopfill-reading-guide.md
 │   └── loopfill-speculative-decoding.html
 ├── papers/
