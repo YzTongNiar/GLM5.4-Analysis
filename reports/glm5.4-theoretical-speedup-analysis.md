@@ -134,7 +134,7 @@ $$S_{\text{GLM-5.4}} = \frac{L_{\text{AR}}}{T_{\text{step}}^{\text{ideal}}} \cdo
 
 ### 4.2 LoopSpec 严格推导（$d_1 = 1, R = 2$）
 
-![LoopSpec 在 GLM-5.4 下的流水线流程与加速比分析](../assets/glm5.4-loopspec-pipeline.png)
+![LoopSpec 在 GLM-5.4 下的流水线执行示意图](../assets/glm5.4-loopspec-pipeline.png)
 
 > 矢量源文件：[glm5.4-loopspec-pipeline.svg](../diagrams/glm5.4-loopspec-pipeline.svg) ｜ 离线交互式加速比分析：[glm5.4-loopspec-interactive.html](../assets/glm5.4-loopspec-interactive.html)
 
@@ -158,7 +158,7 @@ $$S_{\text{LoopSpec}}^{\text{ideal}}(\alpha_1) = \frac{106}{78\,(2 - \alpha_1)} 
 
 ### 4.3 LoopAhead 严格推导（$d_1 = 1, R = 2$, 前瞻长度 $K$）
 
-![LoopAhead 在 GLM-5.4 下的流水线流程与加速比分析](../assets/glm5.4-loopahead-pipeline.png)
+![LoopAhead 在 GLM-5.4 下的流水线执行示意图](../assets/glm5.4-loopahead-pipeline.png)
 
 > 矢量源文件：[glm5.4-loopahead-pipeline.svg](../diagrams/glm5.4-loopahead-pipeline.svg) ｜ 离线交互式加速比分析：[glm5.4-loopahead-interactive.html](../assets/glm5.4-loopahead-interactive.html)
 
@@ -204,7 +204,7 @@ $$S_{\text{LoopSpec}}^{\text{ideal}}(\alpha_1) = \frac{106}{78\,(2 - \alpha_1)} 
 
 ### 4.4 LoopFill 严格推导（$T = 2, d_1 = 1, k = 2$）
 
-![LoopFill 在 GLM-5.4 下的流水线流程与加速比分析](../assets/glm5.4-loopfill-pipeline.png)
+![LoopFill 在 GLM-5.4 下的流水线执行示意图](../assets/glm5.4-loopfill-pipeline.png)
 
 > 矢量源文件：[glm5.4-loopfill-pipeline.svg](../diagrams/glm5.4-loopfill-pipeline.svg) ｜ 离线交互式加速比分析：[glm5.4-loopfill-interactive.html](../assets/glm5.4-loopfill-interactive.html)
 
