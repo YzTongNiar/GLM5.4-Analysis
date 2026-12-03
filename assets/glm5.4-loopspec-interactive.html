@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoopSpec 在 GLM-5.4 下的流水线流程图与加速比分析</title>
+  <style>
+  :root {
+    --background: #F6F8FA;
+    --card: #FFFFFF;
+    --border: #DCE3EA;
+    --card-border: #E6EBF0;
+    --foreground: #1E242B;
+    --muted-foreground: #5E6A75;
+    --primary: #307098;
+    --secondary: #FFF8F0;
+    --secondary-foreground: #2C343C;
+    --success: #2F8A4E;
+    --warning: #B87C18;
+    --error: #C94A4A;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 20px;
+    background: var(--background); color: var(--foreground);
+    font-family: 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .max-w-\[1600px\] { max-width: 1580px; margin: 0 auto; }
+  .mx-auto { margin-left: auto; margin-right: auto; }
+  .space-y-4 > * + * { margin-top: 16px; }
+  .space-y-1\.5 > * + * { margin-top: 6px; }
+  .flex { display: flex; }
+  .inline-flex { display: inline-flex; }
+  .flex-wrap { flex-wrap: wrap; }
+  .items-center { align-items: center; }
+  .justify-between { justify-content: space-between; }
+  .gap-1\.5 { gap: 6px; }
+  .gap-2 { gap: 8px; }
+  .gap-3 { gap: 12px; }
+  .gap-4 { gap: 16px; }
+  .grid { display: grid; }
+  .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+  .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 768px) {
+    .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .md\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .md\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .md\:justify-start { justify-content: flex-start; }
+    .md\:gap-3 { gap: 12px; }
+  }
+  .bg-\[var\(--card\)\] { background: var(--card); }
+  .bg-\[var\(--background\)\] { background: var(--background); }
+  .bg-\[var\(--secondary\)\] { background: var(--secondary); }
+  .bg-white { background: #FFFFFF; }
+  .text-\[var\(--foreground\)\] { color: var(--foreground); }
+  .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+  .text-\[var\(--secondary-foreground\)\] { color: var(--secondary-foreground); }
+  .border { border-width: 1px; border-style: solid; }
+  .border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+  .border-\[var\(--border\)\] { border-color: var(--border); }
+  .border-\[var\(--card-border\)\] { border-color: var(--card-border); }
+  .border-black\/10 { border-color: rgba(0, 0, 0, 0.08); }
+  .rounded-md { border-radius: 6px; }
+  .rounded-lg { border-radius: 8px; }
+  .rounded-xl { border-radius: 12px; }
+  .p-1 { padding: 4px; }
+  .p-3 { padding: 12px; }
+  .p-4 { padding: 16px; }
+  .px-2\.5 { padding-left: 10px; padding-right: 10px; }
+  .px-3 { padding-left: 12px; padding-right: 12px; }
+  .px-4 { padding-left: 16px; padding-right: 16px; }
+  .py-1 { padding-top: 4px; padding-bottom: 4px; }
+  .py-1\.5 { padding-top: 6px; padding-bottom: 6px; }
+  .py-3 { padding-top: 12px; padding-bottom: 12px; }
+  .pt-1 { padding-top: 4px; }
+  .pb-3 { padding-bottom: 12px; }
+  .mt-0\.5 { margin-top: 2px; }
+  .mt-1\.5 { margin-top: 6px; }
+  .text-xs { font-size: 12px; line-height: 1.4; }
+  .text-sm { font-size: 14px; line-height: 1.45; }
+  .text-base { font-size: 16px; line-height: 1.45; }
+  .text-xl { font-size: 20px; line-height: 1.3; }
+  .font-medium { font-weight: 500; }
+  .font-bold { font-weight: 700; }
+  .font-mono { font-family: 'Consolas', 'Cascadia Mono', 'SFMono-Regular', monospace; }
+  .tabular-nums { font-variant-numeric: tabular-nums; }
+  .overflow-x-auto { overflow-x: auto; }
+  .min-w-\[1040px\] { min-width: 1040px; }
+  .w-full { width: 100%; }
+  .w-4 { width: 16px; }
+  .h-4 { height: 16px; }
+  .h-auto { height: auto; }
+  .block { display: block; }
+  .cursor-pointer { cursor: pointer; }
+  .select-none { user-select: none; }
+  button { font-family: inherit; transition: opacity 0.15s ease, background 0.15s ease; }
+  button:hover { opacity: 0.85; }
+  input[type="range"], input[type="checkbox"] { accent-color: var(--primary); }
+  h1, h2, p { margin: 0; }
+</style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-4 md:p-6 m-0">
+  <div class="max-w-[1600px] mx-auto space-y-4">
+
+    <!-- Top Header & Actions -->
+    <div class="flex flex-wrap items-center justify-between gap-3 bg-[var(--card)] border border-[var(--border)] rounded-xl px-4 py-3">
+      <div>
+        <h1 class="text-base font-bold text-[var(--foreground)]">LoopSpec 在 GLM-5.4 架构下的流水线流程与加速比分析</h1>
+        <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+          绘图风格参考 LoopSpec (arXiv:2609.17184v1) Fig. 1–3 · 横轴严格按实际层数等比绘制（AR = 106L vs. LoopSpec 稳态步 = 78L）
+        </p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btn-export-svg" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 transition cursor-pointer">
+          导出矢量 SVG
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Publication-Grade LoopSpec-Style Flowchart Sheet -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 overflow-x-auto">
+      <div class="min-w-[1040px] bg-white rounded-lg border border-black/10 p-1">
+        <svg id="loopspec-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 1180" class="w-full h-auto block" role="img" aria-label="LoopSpec on GLM-5.4 Pipelined Decoding Flowchart and Speedup Analysis">
+          <defs>
+            <style>
+              .sans { font-family: 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif; }
+              .mono { font-family: 'Consolas', 'Cascadia Mono', 'SFMono-Regular', 'Courier New', monospace; }
+              .math { font-family: 'Cambria Math', 'STIX Two Text', 'Times New Roman', Georgia, serif; font-style: italic; }
+              .title { font-size: 14.5px; font-weight: 700; fill: #1E242B; }
+              .summary { font-size: 13px; font-weight: 700; fill: #B87C18; }
+              .colhdr { font-size: 11px; font-weight: 600; fill: #5E6A75; }
+              .subhdr { font-size: 9.5px; font-weight: 600; fill: #7A8692; }
+              .pill-w { font-size: 11px; font-weight: 600; fill: #FFFFFF; }
+              .pill-tok { font-size: 11px; font-weight: 700; fill: #FFFFFF; }
+              .pill-sub { font-size: 8.5px; font-weight: 600; fill: rgba(255,255,255,0.88); }
+              .rowlbl { font-size: 13.5px; font-weight: 600; fill: #2C343C; }
+              .rowsub { font-size: 9.5px; font-weight: 500; fill: #7A8692; }
+              .note-title { font-size: 14px; font-weight: 700; fill: #1E242B; }
+              .note-txt { font-size: 11px; fill: #37414B; }
+              .axis-lbl { font-size: 11px; fill: #49545E; }
+              .axis-title { font-size: 11.5px; font-weight: 600; fill: #2C343C; }
+            </style>
+            <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#37414B"/>
+            </marker>
+            <marker id="arr-ochre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#9E6610"/>
+            </marker>
+            <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#307098"/>
+            </marker>
+          </defs>
+
+          <rect x="0" y="0" width="1560" height="1180" fill="#FFFFFF"/>
+
+          <!-- TOP PROMPT BANNER -->
+          <rect x="28" y="16" width="1504" height="66" rx="10" fill="#FFF8F0" stroke="#2C2C2C" stroke-width="1.25"/>
+          <text x="780" y="42" text-anchor="middle" class="sans" font-size="14.5" fill="#1E242B">
+            <tspan font-weight="700">LoopSpec 在 GLM-5.4 架构下的流水线流程与加速比分析</tspan>
+            <tspan fill="#7A8692">  ｜  </tspan>
+            <tspan font-weight="700">Prompt</tspan>
+            <tspan class="math" font-weight="400"> x</tspan><tspan font-size="10" dy="3">1:5</tspan><tspan dy="-3">: </tspan>
+            <tspan class="mono" font-size="13" fill="#2C343C">The Capital of France is</tspan>
+          </text>
+          <text x="780" y="66" text-anchor="middle" class="sans" font-size="13" fill="#2C343C">
+            <tspan font-weight="700">Ground Truth</tspan>
+            <tspan class="math"> x</tspan><tspan font-size="9.5" dy="3">6:10</tspan><tspan dy="-3">: </tspan>
+            <tspan class="mono" font-size="12.5" fill="#1E242B">Paris and it is also</tspan>
+            <tspan fill="#8A96A2">   ·   </tspan>
+            <tspan font-weight="600" fill="#37414B">GLM-5.4 架构：</tspan>
+            <tspan fill="#4A5560">Prelude 26L + Loop 28L × 2 + Coda 24L = </tspan>
+            <tspan font-weight="700" fill="#1E242B">106 等效层</tspan>
+            <tspan fill="#5E6A75">（744B / 40B-active MoE, MLA + DSA）</tspan>
+          </text>
+
+          <!-- PANEL (a) -->
+          <text x="28" y="112" class="sans title">(a) GLM-5.4 模型结构与 LoopSpec (R = 2) 物理约束</text>
+          <text x="1532" y="112" text-anchor="end" class="sans summary">非循环层 P + C 占比 47.2% (50/106L) · 无整数 d₂ 致残差二次提议完全失效</text>
+
+          <text x="28" y="205" class="math" font-size="14" fill="#1E242B">x<tspan font-size="10" dy="3" font-style="normal">1:n</tspan><tspan dy="-3" font-style="normal"> = X</tspan></text>
+          <line x1="84" y1="201" x2="105" y2="201" stroke="#37414B" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+
+          <!-- Card P -->
+          <g>
+            <rect x="109" y="128" width="168" height="134" rx="9" fill="#E8ECF0"/>
+            <rect x="117" y="135" width="152" height="24" rx="6" fill="#5C7078"/>
+            <text x="193" y="151" text-anchor="middle" class="sans pill-w">Pre (P) · 26 层 (24.5%)</text>
+            <rect x="119" y="166" width="38" height="72" rx="5" fill="#FFFFFF" stroke="#5C7078" stroke-width="1.2"/>
+            <text x="138" y="205" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#37414B">Emb</text>
+            <rect x="163" y="166" width="48" height="72" rx="5" fill="#FFFFFF" stroke="#5C7078" stroke-width="1.2"/>
+            <text x="187" y="197" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#37414B">L1–3</text>
+            <text x="187" y="213" text-anchor="middle" class="sans" font-size="9.5" fill="#5E6A75">Dense</text>
+            <rect x="217" y="166" width="50" height="72" rx="5" fill="#FFFFFF" stroke="#5C7078" stroke-width="1.2"/>
+            <text x="242" y="197" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#37414B">L4–26</text>
+            <text x="242" y="213" text-anchor="middle" class="sans" font-size="9.5" fill="#5E6A75">MoE</text>
+            <text x="193" y="254" text-anchor="middle" class="sans" font-size="10.5" fill="#49545E">权重独立 · 每步必跑</text>
+          </g>
+          <line x1="277" y1="201" x2="309" y2="201" stroke="#37414B" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+          <text x="293" y="192" text-anchor="middle" class="math" font-size="12" fill="#2C343C">H<tspan font-size="8.5" dy="-5" font-style="normal">(0)</tspan></text>
+
+          <!-- Card r=1 -->
+          <g>
+            <rect x="313" y="128" width="184" height="134" rx="9" fill="#D8E4EC"/>
+            <rect x="321" y="135" width="168" height="24" rx="6" fill="#307098"/>
+            <text x="405" y="151" text-anchor="middle" class="sans pill-w">r = 1 (Pass 1) · 28 层 (26.4%)</text>
+            <rect x="323" y="166" width="46" height="46" rx="5" fill="#FFFFFF" stroke="#307098" stroke-width="1.2"/>
+            <text x="346" y="193" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#1F4F70">L27</text>
+            <rect x="375" y="166" width="60" height="46" rx="5" fill="#FFFFFF" stroke="#307098" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <text x="405" y="186" text-anchor="middle" class="sans" font-size="10" font-weight="600" fill="#307098">L28–53</text>
+            <text x="405" y="201" text-anchor="middle" class="sans" font-size="9" fill="#5E6A75">全 MoE</text>
+            <rect x="441" y="166" width="46" height="46" rx="5" fill="#FFFFFF" stroke="#307098" stroke-width="1.2"/>
+            <text x="464" y="193" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#1F4F70">L54</text>
+            <rect x="323" y="218" width="164" height="20" rx="4" fill="#FFFFFF" stroke="#307098" stroke-width="0.9"/>
+            <text x="405" y="232" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#23577A">计算 DSA 索引 + 写全局 KV</text>
+            <text x="405" y="254" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#1F4F70">唯一浅层提议点 d₁ = 1</text>
+          </g>
+          <line x1="497" y1="201" x2="529" y2="201" stroke="#37414B" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+          <text x="513" y="192" text-anchor="middle" class="math" font-size="12" fill="#2C343C">H<tspan font-size="8.5" dy="-5" font-style="normal">(1)</tspan></text>
+
+          <!-- Card r=2 -->
+          <g>
+            <rect x="533" y="128" width="184" height="134" rx="9" fill="#F0E8D8"/>
+            <rect x="541" y="135" width="168" height="24" rx="6" fill="#B87C18"/>
+            <text x="625" y="151" text-anchor="middle" class="sans pill-w">r = R = 2 (Pass 2) · 28 层 (26.4%)</text>
+            <rect x="543" y="166" width="46" height="46" rx="5" fill="#FFFFFF" stroke="#B87C18" stroke-width="1.2"/>
+            <text x="566" y="193" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#8C5C0E">L27</text>
+            <rect x="595" y="166" width="60" height="46" rx="5" fill="#FFFFFF" stroke="#B87C18" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <text x="625" y="186" text-anchor="middle" class="sans" font-size="10" font-weight="600" fill="#B87C18">L28–53</text>
+            <text x="625" y="201" text-anchor="middle" class="sans" font-size="9" fill="#8A6C3A">共享权重</text>
+            <rect x="661" y="166" width="46" height="46" rx="5" fill="#FFFFFF" stroke="#B87C18" stroke-width="1.2"/>
+            <text x="684" y="193" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#8C5C0E">L54</text>
+            <rect x="543" y="218" width="164" height="20" rx="4" fill="#FFFFFF" stroke="#B87C18" stroke-width="0.9"/>
+            <text x="625" y="232" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#8C5C0E">复用 DSA + 滑窗 KV + 门控</text>
+            <text x="625" y="254" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#8C5C0E">目标深度 R = 2（无 d₂）</text>
+          </g>
+          <line x1="717" y1="201" x2="749" y2="201" stroke="#37414B" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+          <text x="733" y="192" text-anchor="middle" class="math" font-size="12" fill="#2C343C">H<tspan font-size="8.5" dy="-5" font-style="normal">(2)</tspan></text>
+
+          <!-- Card C -->
+          <g>
+            <rect x="753" y="128" width="160" height="134" rx="9" fill="#E8ECF0"/>
+            <rect x="761" y="135" width="144" height="24" rx="6" fill="#5C7078"/>
+            <text x="833" y="151" text-anchor="middle" class="sans pill-w">Post (C) · 24 层 (22.6%)</text>
+            <rect x="765" y="166" width="76" height="72" rx="5" fill="#FFFFFF" stroke="#5C7078" stroke-width="1.2"/>
+            <text x="803" y="197" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#37414B">L55–78</text>
+            <text x="803" y="213" text-anchor="middle" class="sans" font-size="9.5" fill="#5E6A75">全 MoE</text>
+            <rect x="847" y="166" width="54" height="72" rx="5" fill="#FFFFFF" stroke="#5C7078" stroke-width="1.2"/>
+            <text x="874" y="197" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#37414B">LM</text>
+            <text x="874" y="213" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#37414B">Head</text>
+            <text x="833" y="254" text-anchor="middle" class="sans" font-size="10.5" fill="#49545E">草稿与验证均须跑满</text>
+          </g>
+          <line x1="913" y1="201" x2="935" y2="201" stroke="#37414B" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+          <text x="940" y="205" class="math" font-size="14" fill="#1E242B">x<tspan font-size="10" dy="3" font-style="normal">n+1</tspan></text>
+
+          <path d="M 323 266 L 323 274 L 707 274 L 707 266" fill="none" stroke="#208088" stroke-width="1.3"/>
+          <line x1="515" y1="274" x2="515" y2="278" stroke="#208088" stroke-width="1.3"/>
+          <text x="515" y="290" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#196A70">共享同一套 28 层 Loop 权重 B → 流水线合批最多仅省去 1 遍 Loop（28 / 106 = 26.4%）</text>
+
+          <g>
+            <rect x="984" y="128" width="548" height="74" rx="8" fill="#FDF4F4" stroke="#C94A4A" stroke-width="1.2" stroke-dasharray="5 3"/>
+            <text x="998" y="150" class="sans" font-size="12" font-weight="700" fill="#B53535">✗ 结构退化：R = 2 导致 LoopSpec 核心 d₂ 二次提议与门控机制完全失效</text>
+            <text x="998" y="170" class="sans" font-size="11" fill="#4A3030">原论文依赖 1 ≤ d₁ &lt; d₂ &lt; R 构造残差备选分支（Fig. 1c）以抑制拒绝重启开销；</text>
+            <text x="998" y="189" class="sans" font-size="11" fill="#4A3030">GLM-5.4 循环数 R = 2 无整数 d₂ 解 → 强制退化为单提议 (d₁ = 1)，每次拒绝必空泡重启。</text>
+
+            <rect x="984" y="210" width="548" height="74" rx="8" fill="#FFF8F0" stroke="#B87C18" stroke-width="1.2"/>
+            <text x="998" y="232" class="sans" font-size="12" font-weight="700" fill="#99630E">⚡ 物理天花板：Amdahl 硬上限 1.359× 与 744B MoE 批膨胀 κ ≈ 1.17×</text>
+            <text x="998" y="252" class="sans" font-size="10.6" fill="#4A3C28">稳态每步须跑完整 78 层（P 26 + 合批 B 28 + 合批 C 24），单步最多交 1 tok ⇒ 上限 106/78 = 1.359×。</text>
+            <text x="998" y="271" class="sans" font-size="10.6" fill="#4A3C28">低并发 (B=1) 合批 2 token 激活路由专家并集，单步等效拉长至 ~91.3L（MoE 实际极限跌至 1.16×）。</text>
+          </g>
+
+          <line x1="28" y1="302" x2="1532" y2="302" stroke="#E6EBF0" stroke-width="1"/>
+
+          <!-- PANEL (b): STANDARD AR -->
+          <text x="28" y="324" class="sans title">(b) 标准自回归解码（Standard AR on GLM-5.4 · 横轴按实际层数等比绘制）</text>
+          <text x="1180" y="324" text-anchor="end" class="sans summary">3 tokens = 318 层（106 层 / token，基准 1.00×）</text>
+
+          <rect x="88" y="334" width="296.8" height="148" fill="#F0F4F8"/>
+          <rect x="384.8" y="334" width="296.8" height="148" fill="#FFFFFF"/>
+          <rect x="681.6" y="334" width="296.8" height="148" fill="#F0F4F8"/>
+          <rect x="978.4" y="334" width="201.6" height="148" fill="#FAFCFD" stroke="#E8ECF0" stroke-width="1" stroke-dasharray="4 3"/>
+
+          <text x="236.4" y="350" text-anchor="middle" class="sans colhdr">Token 1 · 106 层 (0 → 106L)</text>
+          <text x="533.2" y="350" text-anchor="middle" class="sans colhdr">Token 2 · 106 层 (106 → 212L)</text>
+          <text x="830.0" y="350" text-anchor="middle" class="sans colhdr">Token 3 · 106 层 (212 → 318L)</text>
+
+          <text x="76" y="383" text-anchor="end" class="math rowlbl">x<tspan font-size="10" dy="3" font-style="normal">6</tspan></text>
+          <g transform="translate(88, 362)">
+            <rect x="2" y="0" width="69" height="30" rx="5" fill="#5C7078"/><text x="36.5" y="19" text-anchor="middle" class="sans pill-w">P (26L)</text>
+            <rect x="74" y="0" width="75" height="30" rx="5" fill="#307098"/><text x="111.5" y="19" text-anchor="middle" class="sans pill-w">r=1 (28L)</text>
+            <rect x="152" y="0" width="75" height="30" rx="5" fill="#B87C18"/><text x="189.5" y="19" text-anchor="middle" class="sans pill-w">r=2 (28L)</text>
+            <rect x="228.5" y="-2.5" width="67" height="35" rx="7" fill="none" stroke="#8A5708" stroke-width="1.6"/>
+            <rect x="231" y="0" width="62" height="30" rx="5" fill="#B87C18"/>
+            <text x="262" y="11" text-anchor="middle" class="sans pill-sub">C (24L)</text>
+            <text x="262" y="25" text-anchor="middle" class="mono pill-tok">Paris</text>
+          </g>
+          <path d="M 350 394.5 L 350 417 Q 350 421 354 421 L 383 421" fill="none" stroke="#8A5708" stroke-width="1.7" marker-end="url(#arr-ochre)"/>
+
+          <text x="76" y="425" text-anchor="end" class="math rowlbl">x<tspan font-size="10" dy="3" font-style="normal">7</tspan></text>
+          <g transform="translate(384.8, 404)">
+            <rect x="2" y="0" width="69" height="30" rx="5" fill="#5C7078"/><text x="36.5" y="19" text-anchor="middle" class="sans pill-w">P (26L)</text>
+            <rect x="74" y="0" width="75" height="30" rx="5" fill="#307098"/><text x="111.5" y="19" text-anchor="middle" class="sans pill-w">r=1 (28L)</text>
+            <rect x="152" y="0" width="75" height="30" rx="5" fill="#B87C18"/><text x="189.5" y="19" text-anchor="middle" class="sans pill-w">r=2 (28L)</text>
+            <rect x="228.5" y="-2.5" width="67" height="35" rx="7" fill="none" stroke="#8A5708" stroke-width="1.6"/>
+            <rect x="231" y="0" width="62" height="30" rx="5" fill="#B87C18"/>
+            <text x="262" y="11" text-anchor="middle" class="sans pill-sub">C (24L)</text>
+            <text x="262" y="25" text-anchor="middle" class="mono pill-tok">and</text>
+          </g>
+          <path d="M 646.8 436.5 L 646.8 457 Q 646.8 461 650.8 461 L 679.8 461" fill="none" stroke="#8A5708" stroke-width="1.7" marker-end="url(#arr-ochre)"/>
+
+          <text x="76" y="467" text-anchor="end" class="math rowlbl">x<tspan font-size="10" dy="3" font-style="normal">8</tspan></text>
+          <g transform="translate(681.6, 446)">
+            <rect x="2" y="0" width="69" height="30" rx="5" fill="#5C7078"/><text x="36.5" y="19" text-anchor="middle" class="sans pill-w">P (26L)</text>
+            <rect x="74" y="0" width="75" height="30" rx="5" fill="#307098"/><text x="111.5" y="19" text-anchor="middle" class="sans pill-w">r=1 (28L)</text>
+            <rect x="152" y="0" width="75" height="30" rx="5" fill="#B87C18"/><text x="189.5" y="19" text-anchor="middle" class="sans pill-w">r=2 (28L)</text>
+            <rect x="228.5" y="-2.5" width="67" height="35" rx="7" fill="none" stroke="#8A5708" stroke-width="1.6"/>
+            <rect x="231" y="0" width="62" height="30" rx="5" fill="#B87C18"/>
+            <text x="262" y="11" text-anchor="middle" class="sans pill-sub">C (24L)</text>
+            <text x="262" y="25" text-anchor="middle" class="mono pill-tok">it</text>
+          </g>
+
+          <g transform="translate(992, 376)">
+            <rect x="0" y="0" width="176" height="72" rx="7" fill="#FFF8F0" stroke="#B87C18" stroke-width="1.1"/>
+            <text x="10" y="21" class="sans" font-size="11.5" font-weight="700" fill="#99630E">← AR 完成基准线</text>
+            <text x="10" y="40" class="sans" font-size="10.5" fill="#4A3C28">3 tokens = 318 等效层</text>
+            <text x="10" y="57" class="sans" font-size="10" fill="#6E5D46">虚线向下对齐至 (c) 面板</text>
+          </g>
+
+          <!-- PANEL (c): LOOPSPEC ON GLM-5.4 -->
+          <text x="28" y="510" class="sans title">(c) LoopSpec 流水线解码（单提议 d₁ = 1, R = 2 · 每步固定 78 层，同比例横轴）</text>
+          <text x="1180" y="510" text-anchor="end" class="sans summary">含 1 次拒绝共 5 步 = 390 层（稳态连续命中 78L/tok = 1.359×）</text>
+
+          <rect x="88.0"  y="520" width="218.4" height="284" fill="#F0F4F8"/>
+          <rect x="306.4" y="520" width="218.4" height="284" fill="#FFFFFF"/>
+          <rect x="524.8" y="520" width="218.4" height="284" fill="#FDF3F3"/>
+          <rect x="743.2" y="520" width="218.4" height="284" fill="#FFFFFF"/>
+          <rect x="961.6" y="520" width="218.4" height="284" fill="#F0F4F8"/>
+
+          <g stroke="#DCE3EA" stroke-width="1">
+            <line x1="306.4" y1="520" x2="306.4" y2="804"/>
+            <line x1="524.8" y1="520" x2="524.8" y2="804" stroke="#E5B8BC"/>
+            <line x1="743.2" y1="520" x2="743.2" y2="804" stroke="#E5B8BC"/>
+            <line x1="961.6" y1="520" x2="961.6" y2="804"/>
+            <line x1="1180.0" y1="520" x2="1180.0" y2="804"/>
+          </g>
+          <g stroke="#E2E8EE" stroke-width="0.9" stroke-dasharray="3 3">
+            <line x1="160.8" y1="544" x2="160.8" y2="804"/><line x1="239.2" y1="544" x2="239.2" y2="804"/>
+            <line x1="379.2" y1="544" x2="379.2" y2="804"/><line x1="457.6" y1="544" x2="457.6" y2="804"/>
+            <line x1="597.6" y1="544" x2="597.6" y2="804" stroke="#F0D0D3"/><line x1="676.0" y1="544" x2="676.0" y2="804" stroke="#F0D0D3"/>
+            <line x1="816.0" y1="544" x2="816.0" y2="804"/><line x1="894.4" y1="544" x2="894.4" y2="804"/>
+            <line x1="1034.4" y1="544" x2="1034.4" y2="804"/><line x1="1112.8" y1="544" x2="1112.8" y2="804"/>
+          </g>
+
+          <text x="197.2"  y="536" text-anchor="middle" class="sans colhdr">Step 1 · 预热 (78L · 0 tok)</text>
+          <text x="415.6"  y="536" text-anchor="middle" class="sans colhdr">Step 2 · 验证 x₆ (78L · 1 tok)</text>
+          <text x="634.0"  y="536" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#B53535">Step 3 · 空泡重启 Stall (78L · 0 tok)</text>
+          <text x="852.4"  y="536" text-anchor="middle" class="sans colhdr">Step 4 · 稳态验证 x₇ (78L · 1 tok)</text>
+          <text x="1070.8" y="536" text-anchor="middle" class="sans colhdr">Step 5 · 稳态验证 x₈ (78L · 1 tok)</text>
+
+          <g class="sans subhdr" text-anchor="middle">
+            <text x="124.4" y="553">P 26L</text><text x="200.0" y="553">B 28L</text><text x="272.8" y="553">C 24L</text>
+            <text x="342.8" y="553">P 26L</text><text x="418.4" y="553">B 28L</text><text x="491.2" y="553">C 24L</text>
+            <text x="561.2" y="553" fill="#B0686E">P 26L</text><text x="636.8" y="553" fill="#B0686E">B 28L</text><text x="709.6" y="553" fill="#B0686E">C 24L</text>
+            <text x="779.6" y="553">P 26L</text><text x="855.2" y="553">B 28L</text><text x="928.0" y="553">C 24L</text>
+            <text x="998.0" y="553">P 26L</text><text x="1073.6" y="553">B 28L</text><text x="1146.4" y="553">C 24L</text>
+          </g>
+
+          <line x1="978.4" y1="334" x2="978.4" y2="480" stroke="#B87C18" stroke-width="1.4" stroke-dasharray="5 3.5"/>
+          <rect x="936" y="481" width="85" height="16" rx="4" fill="#FFF8F0" stroke="#B87C18" stroke-width="1"/>
+          <text x="978.5" y="492.5" text-anchor="middle" class="sans" font-size="9.5" font-weight="700" fill="#99630E">AR 318L 线</text>
+          <line x1="978.4" y1="520" x2="978.4" y2="806" stroke="#B87C18" stroke-width="1.4" stroke-dasharray="5 3.5"/>
+
+          <!-- Batched highlights -->
+          <rect x="380.8" y="562" width="75.2" height="86" rx="6" fill="rgba(48,112,152,0.04)" stroke="#9BB5C6" stroke-width="1" stroke-dasharray="3 2"/>
+          <rect x="459.2" y="562" width="64.0" height="86" rx="6" fill="rgba(48,112,152,0.04)" stroke="#9BB5C6" stroke-width="1" stroke-dasharray="3 2"/>
+          <rect x="817.6" y="655" width="75.2" height="90" rx="6" fill="rgba(32,128,136,0.07)" stroke="#208088" stroke-width="1.35" stroke-dasharray="4 2.5"/>
+          <rect x="896.0" y="655" width="64.0" height="90" rx="6" fill="rgba(32,128,136,0.07)" stroke="#208088" stroke-width="1.35" stroke-dasharray="4 2.5"/>
+          <rect x="1036.0" y="702" width="75.2" height="90" rx="6" fill="rgba(32,128,136,0.07)" stroke="#208088" stroke-width="1.25" stroke-dasharray="4 2.5"/>
+          <rect x="1114.4" y="702" width="64.0" height="90" rx="6" fill="rgba(32,128,136,0.07)" stroke="#208088" stroke-width="1.25" stroke-dasharray="4 2.5"/>
+
+          <!-- Row x6 -->
+          <text x="76" y="587" text-anchor="end" class="math rowlbl">x<tspan font-size="10" dy="3" font-style="normal">6</tspan></text>
+          <g transform="translate(88, 566)">
+            <rect x="2" y="0" width="69" height="32" rx="5" fill="#5C7078"/><text x="36.5" y="20" text-anchor="middle" class="sans pill-w">P (26L)</text>
+            <rect x="75" y="0" width="74" height="32" rx="5" fill="#307098"/><text x="112" y="20" text-anchor="middle" class="sans pill-w">r=1 (28L)</text>
+            <rect x="153" y="0" width="63" height="32" rx="5" fill="#307098"/>
+            <rect x="155" y="2" width="59" height="28" rx="4" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="1" stroke-dasharray="3 2"/>
+            <text x="184.5" y="12.5" text-anchor="middle" class="sans pill-sub">C@1 草稿</text>
+            <text x="184.5" y="25.5" text-anchor="middle" class="mono pill-tok">France</text>
+          </g>
+          <line x1="306.4" y1="582" x2="379.2" y2="582" stroke="#9AA6B2" stroke-width="1.3" stroke-dasharray="3 3"/>
+          <text x="342.8" y="576" text-anchor="middle" class="sans" font-size="8.5" fill="#7A8692">H⁽¹⁾ 就绪</text>
+          <g transform="translate(306.4, 566)">
+            <rect x="75" y="0" width="74" height="32" rx="5" fill="#B87C18"/><text x="112" y="20" text-anchor="middle" class="sans pill-w">r=2 (28L)</text>
+            <rect x="151" y="-2.5" width="66.5" height="37" rx="7" fill="none" stroke="#8A5708" stroke-width="1.6"/>
+            <rect x="153" y="0" width="62.5" height="32" rx="5" fill="#B87C18"/>
+            <text x="184.2" y="12.5" text-anchor="middle" class="sans pill-sub">C@2 提交</text>
+            <text x="184.2" y="25.5" text-anchor="middle" class="mono pill-tok">Paris</text>
+          </g>
+          <g transform="translate(534, 574)">
+            <line x1="0" y1="0" x2="13" y2="15" stroke="#C94A4A" stroke-width="2.6" stroke-linecap="round"/>
+            <line x1="13" y1="0" x2="0" y2="15" stroke="#C94A4A" stroke-width="2.6" stroke-linecap="round"/>
+            <text x="20" y="12" class="sans" font-size="10.5" font-weight="700" fill="#B53535">拒绝 "France" → 提交真值 "Paris"</text>
+          </g>
+
+          <!-- Row x7 pruned -->
+          <text x="76" y="630" text-anchor="end" class="math rowlbl" fill="#9E6B70">x<tspan font-size="10" dy="3" font-style="normal">7</tspan></text>
+          <text x="76" y="643" text-anchor="end" class="sans rowsub" fill="#A36B70">(草稿)</text>
+          <path d="M 272.5 598 L 272.5 624 Q 272.5 628 276.5 628 L 305.5 628" fill="none" stroke="#307098" stroke-width="1.35" stroke-dasharray="3.5 2.5" marker-end="url(#arr-blue)"/>
+          <g transform="translate(306.4, 612)">
+            <rect x="2" y="0" width="69" height="32" rx="5" fill="#FFFFFF" stroke="#B58488" stroke-width="1.35" stroke-dasharray="4 2.5"/>
+            <text x="36.5" y="20" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#8E686C">P (26L)</text>
+            <rect x="75" y="0" width="74" height="32" rx="5" fill="#FFFFFF" stroke="#B58488" stroke-width="1.35" stroke-dasharray="4 2.5"/>
+            <text x="112" y="20" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#8E686C">r=1 (28L)</text>
+            <rect x="153" y="0" width="62.5" height="32" rx="5" fill="#FFFFFF" stroke="#B58488" stroke-width="1.35" stroke-dasharray="4 2.5"/>
+            <text x="184.2" y="12.5" text-anchor="middle" class="sans" font-size="8.5" fill="#A37A7E">C@1</text>
+            <text x="184.2" y="25.5" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#8E686C">the</text>
+          </g>
+          <path d="M 532 612 C 538 612 538 618 538 622 C 538 626 540 628 544 628 C 540 628 538 630 538 634 C 538 638 538 644 532 644" fill="none" stroke="#A36B70" stroke-width="1.5"/>
+          <text x="549" y="626" class="sans" font-size="11" font-weight="700" fill="#A36B70">PRUNED!</text>
+          <text x="549" y="640" class="sans" font-size="9.5" fill="#9E6B70">无 d₂ 备选分支 · 废弃子分支</text>
+
+          <!-- Row x7 restart -->
+          <text x="76" y="677" text-anchor="end" class="math rowlbl">x<tspan font-size="10" dy="3" font-style="normal">7</tspan></text>
+          <text x="76" y="690" text-anchor="end" class="sans rowsub">(重启)</text>
+          <path d="M 521 598.5 Q 524.8 598.5 524.8 604 L 524.8 672 Q 524.8 676 527.5 676" fill="none" stroke="#8A5708" stroke-width="1.7" marker-end="url(#arr-ochre)"/>
+          <g transform="translate(524.8, 660)">
+            <rect x="2" y="0" width="69" height="32" rx="5" fill="#5C7078"/><text x="36.5" y="20" text-anchor="middle" class="sans pill-w">P (26L)</text>
+            <rect x="75" y="0" width="74" height="32" rx="5" fill="#307098"/><text x="112" y="20" text-anchor="middle" class="sans pill-w">r=1 (28L)</text>
+            <rect x="153" y="0" width="62.5" height="32" rx="5" fill="#307098"/>
+            <rect x="155" y="2" width="58.5" height="28" rx="4" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="1" stroke-dasharray="3 2"/>
+            <text x="184.2" y="12.5" text-anchor="middle" class="sans pill-sub">C@1 草稿</text>
+            <text x="184.2" y="25.5" text-anchor="middle" class="mono pill-tok">and</text>
+          </g>
+          <rect x="533" y="707" width="165" height="40" rx="6" fill="#FFFFFF" stroke="#C94A4A" stroke-width="1.1" stroke-dasharray="4 2.5"/>
+          <text x="615.5" y="724" text-anchor="middle" class="sans" font-size="10.2" font-weight="700" fill="#B53535">⚠ 空泡重启 Stall (M<tspan font-size="7.5" dy="2">B</tspan><tspan dy="-2">=1)</tspan></text>
+          <text x="615.5" y="740" text-anchor="middle" class="sans" font-size="9.3" fill="#7D454A">完整耗时 78L，提交 0 tok</text>
+
+          <line x1="743.2" y1="676" x2="816.0" y2="676" stroke="#9AA6B2" stroke-width="1.3" stroke-dasharray="3 3"/>
+          <text x="779.6" y="670" text-anchor="middle" class="sans" font-size="8.5" fill="#7A8692">H⁽¹⁾ 就绪</text>
+          <g transform="translate(743.2, 660)">
+            <rect x="75" y="0" width="74" height="32" rx="5" fill="#B87C18"/><text x="112" y="20" text-anchor="middle" class="sans pill-w">r=2 (28L)</text>
+            <rect x="151" y="-2.5" width="66.5" height="37" rx="7" fill="none" stroke="#8A5708" stroke-width="1.6"/>
+            <rect x="153" y="0" width="62.5" height="32" rx="5" fill="#B87C18"/>
+            <text x="184.2" y="12.5" text-anchor="middle" class="sans pill-sub">C@2 命中</text>
+            <text x="184.2" y="25.5" text-anchor="middle" class="mono pill-tok">and</text>
+          </g>
+          <g transform="translate(986, 667)">
+            <path d="M 0 9 L 5.5 15 L 15 2" fill="none" stroke="#2F8A4E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="21" y="12.5" class="sans" font-size="10.5" font-weight="700" fill="#277542">命中! 保留 x₈ 已完成的 r=1 进度</text>
+          </g>
+
+          <!-- Row x8 -->
+          <text x="76" y="728" text-anchor="end" class="math rowlbl">x<tspan font-size="10" dy="3" font-style="normal">8</tspan></text>
+          <path d="M 709.0 692 L 709.0 719 Q 709.0 723 713.0 723 L 742.2 723" fill="none" stroke="#307098" stroke-width="1.35" stroke-dasharray="3.5 2.5" marker-end="url(#arr-blue)"/>
+          <g transform="translate(743.2, 707)">
+            <rect x="2" y="0" width="69" height="32" rx="5" fill="#5C7078"/><text x="36.5" y="20" text-anchor="middle" class="sans pill-w">P (26L)</text>
+            <rect x="75" y="0" width="74" height="32" rx="5" fill="#307098"/><text x="112" y="20" text-anchor="middle" class="sans pill-w">r=1 (28L)</text>
+            <rect x="153" y="0" width="62.5" height="32" rx="5" fill="#307098"/>
+            <rect x="155" y="2" width="58.5" height="28" rx="4" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="1" stroke-dasharray="3 2"/>
+            <text x="184.2" y="12.5" text-anchor="middle" class="sans pill-sub">C@1 草稿</text>
+            <text x="184.2" y="25.5" text-anchor="middle" class="mono pill-tok">it</text>
+          </g>
+          <rect x="748" y="754" width="169" height="42" rx="6" fill="#EBF5F5" stroke="#208088" stroke-width="1.15"/>
+          <text x="832.5" y="771" text-anchor="middle" class="sans" font-size="10" font-weight="700" fill="#176268">⚡ 合批复用 B &amp; C (M=2)</text>
+          <text x="832.5" y="787" text-anchor="middle" class="sans" font-size="9.3" fill="#2A585C">省 28L Loop，MoE 访存 ×1.17</text>
+
+          <line x1="961.6" y1="723" x2="1034.4" y2="723" stroke="#8A5708" stroke-width="1.5" stroke-dasharray="3.5 2.5" marker-end="url(#arr-ochre)"/>
+          <rect x="983" y="705" width="48" height="14" rx="3" fill="#F0F4F8"/>
+          <text x="1007" y="715.5" text-anchor="middle" class="sans" font-size="8.5" font-weight="700" fill="#8A5708">直入 r=2</text>
+          <g transform="translate(961.6, 707)">
+            <rect x="75" y="0" width="74" height="32" rx="5" fill="#B87C18"/><text x="112" y="20" text-anchor="middle" class="sans pill-w">r=2 (28L)</text>
+            <rect x="151" y="-2.5" width="66.5" height="37" rx="7" fill="none" stroke="#8A5708" stroke-width="1.6"/>
+            <rect x="153" y="0" width="62.5" height="32" rx="5" fill="#B87C18"/>
+            <text x="184.2" y="12.5" text-anchor="middle" class="sans pill-sub">C@2 命中</text>
+            <text x="184.2" y="25.5" text-anchor="middle" class="mono pill-tok">it</text>
+          </g>
+          <path d="M 1188 722 L 1193.5 728 L 1203 715" fill="none" stroke="#2F8A4E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Row x9 -->
+          <text x="76" y="771" text-anchor="end" class="math rowlbl" fill="#496C85">x<tspan font-size="10" dy="3" font-style="normal">9</tspan></text>
+          <text x="76" y="784" text-anchor="end" class="sans rowsub" fill="#5D7E96">(活跃)</text>
+          <path d="M 927.4 739 L 927.4 766 Q 927.4 770 931.4 770 L 960.6 770" fill="none" stroke="#307098" stroke-width="1.35" stroke-dasharray="3.5 2.5" marker-end="url(#arr-blue)"/>
+          <g transform="translate(961.6, 754)">
+            <rect x="2" y="0" width="69" height="32" rx="5" fill="#C4D4DE"/><text x="36.5" y="20" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#2A4456">P (26L)</text>
+            <rect x="75" y="0" width="74" height="32" rx="5" fill="#B0CCDC"/><text x="112" y="20" text-anchor="middle" class="sans" font-size="10.5" font-weight="600" fill="#214056">r=1 (28L)</text>
+            <rect x="153" y="0" width="62.5" height="32" rx="5" fill="#B0CCDC"/>
+            <text x="184.2" y="12.5" text-anchor="middle" class="sans" font-size="8.5" font-weight="600" fill="#32556E">C@1 草稿</text>
+            <text x="184.2" y="25.5" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#1E3B50">is</text>
+          </g>
+          <text x="1186" y="774" class="sans" font-size="14" font-weight="700" fill="#7A8692">···</text>
+
+          <!-- Interval brackets -->
+          <path d="M 90 812 L 90 820 L 522 820 L 522 812" fill="none" stroke="#7A8692" stroke-width="1.3"/>
+          <text x="306" y="836" text-anchor="middle" class="sans" font-size="10.8" font-weight="600" fill="#5E6A75">首 Token 启动与拒绝剪枝（Step 1–2，提交 x₆）</text>
+          <path d="M 527 812 L 527 820 L 959 820 L 959 812" fill="none" stroke="#C94A4A" stroke-width="1.5"/>
+          <text x="743" y="836" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#B53535">拒绝提交间隔 (概率 1−α₁)：2 步 = 156L → 0.68× (慢 32%)</text>
+          <path d="M 964 812 L 964 820 L 1178 820 L 1178 812" fill="none" stroke="#2F8A4E" stroke-width="1.5"/>
+          <text x="1071" y="836" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#277542">命中提交间隔 (α₁)：1 步 = 78L → 1.359×</text>
+
+          <!-- NOTATIONS -->
+          <g transform="translate(1214, 326)">
+            <rect x="0" y="0" width="318" height="516" rx="12" fill="#FFF8F0" stroke="#2C2C2C" stroke-width="1.25"/>
+            <text x="159" y="28" text-anchor="middle" class="sans note-title">Notations &amp; 符号图例</text>
+            <line x1="18" y1="39" x2="300" y2="39" stroke="#E4D7C5" stroke-width="1"/>
+            <text x="18" y="59" class="sans" font-size="11" font-weight="700" fill="#5C4E3C">计算阶段与循环深度（Layer Blocks）</text>
+            <rect x="18" y="69" width="66" height="24" rx="5" fill="#5C7078"/><text x="51" y="85" text-anchor="middle" class="sans pill-w" font-size="10.5">P (26L)</text><text x="93" y="85" class="sans note-txt">Prelude，每步新草稿必跑</text>
+            <rect x="18" y="100" width="66" height="24" rx="5" fill="#307098"/><text x="51" y="116" text-anchor="middle" class="sans pill-w" font-size="10.5">r=1 (28L)</text><text x="93" y="116" class="sans note-txt">Loop Pass 1（提议深度 d₁=1）</text>
+            <rect x="18" y="131" width="66" height="24" rx="5" fill="#B87C18"/><text x="51" y="147" text-anchor="middle" class="sans pill-w" font-size="10.5">r=2 (28L)</text><text x="93" y="147" class="sans note-txt">Loop Pass 2（验证深度 R=2）</text>
+            <rect x="18" y="162" width="66" height="24" rx="5" fill="#208088" fill-opacity="0.12" stroke="#208088" stroke-width="1.2" stroke-dasharray="4 2"/><text x="51" y="178" text-anchor="middle" class="sans" font-size="10" font-weight="700" fill="#176268">合批区</text><text x="93" y="178" class="sans note-txt">B / C 权重共享（M<tspan font-size="8" dy="2">B</tspan><tspan dy="-2">=M</tspan><tspan font-size="8" dy="2">C</tspan><tspan dy="-2">=2）</tspan></text>
+            <line x1="18" y1="199" x2="300" y2="199" stroke="#E4D7C5" stroke-width="1"/>
+            <text x="18" y="218" class="sans" font-size="11" font-weight="700" fill="#5C4E3C">投机分支与验证状态</text>
+            <rect x="16" y="227" width="70" height="28" rx="6.5" fill="none" stroke="#8A5708" stroke-width="1.5"/>
+            <rect x="18" y="229" width="66" height="24" rx="5" fill="#B87C18"/><text x="51" y="245" text-anchor="middle" class="mono pill-tok" font-size="10.5">Paris</text><text x="95" y="245" class="sans note-txt">深度 R=2 确认提交 token</text>
+            <rect x="18" y="264" width="66" height="24" rx="5" fill="#307098"/><rect x="20" y="266" width="62" height="20" rx="3.5" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="1" stroke-dasharray="3 2"/><text x="51" y="280" text-anchor="middle" class="mono pill-tok" font-size="10.5">and</text><text x="95" y="280" class="sans note-txt">深度 d₁=1 浅层草稿提议 (q₁)</text>
+            <rect x="18" y="296" width="66" height="24" rx="5" fill="#FFFFFF" stroke="#B58488" stroke-width="1.3" stroke-dasharray="4 2.5"/><text x="51" y="312" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#8E686C">the</text><text x="95" y="312" class="sans note-txt">草稿失配剪枝分支 (pruned)</text>
+            <rect x="18" y="328" width="66" height="24" rx="5" fill="#B0CCDC"/><text x="51" y="344" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#1E3B50">is</text><text x="95" y="344" class="sans note-txt">活跃投机子分支 (active)</text>
+            <g transform="translate(22, 362)">
+              <path d="M 0 6 L 4.5 11 L 12 1" fill="none" stroke="#2F8A4E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="18" y="10" class="sans note-txt">接受（下步直接 r=2）</text>
+              <line x1="150" y1="1" x2="160" y2="11" stroke="#C94A4A" stroke-width="2.3" stroke-linecap="round"/><line x1="160" y1="1" x2="150" y2="11" stroke="#C94A4A" stroke-width="2.3" stroke-linecap="round"/><text x="167" y="10" class="sans note-txt">拒绝（空泡重启）</text>
+            </g>
+            <line x1="18" y1="386" x2="300" y2="386" stroke="#E4D7C5" stroke-width="1"/>
+            <text x="18" y="405" class="sans" font-size="11" font-weight="700" fill="#5C4E3C">闭式加速比公式（GLM-5.4 推导）</text>
+            <rect x="14" y="414" width="290" height="90" rx="7" fill="#FFFFFF" stroke="#DFCBB0" stroke-width="1.1"/>
+            <text x="23" y="433" class="sans" font-size="10.4" fill="#2C343C">• 每 token 期望步数：<tspan font-weight="700">E[C] = 2 − α₁</tspan>（α₁ = 1−TV(p₁,p₂)）</text>
+            <text x="23" y="454" class="sans" font-size="10.4" font-weight="700" fill="#1F4F70">• 加速比：S = 106 / [78·(2−α₁)·κ] = 1.359 / [(2−α₁)κ]</text>
+            <text x="23" y="474" class="sans" font-size="10.4" fill="#49545E">• 盈亏平衡 (S=1)：理想 <tspan font-weight="700" fill="#307098">64.1%</tspan> ｜ MoE <tspan font-weight="700" fill="#C94A4A">83.9%</tspan></text>
+            <text x="23" y="493" class="sans" font-size="10.4" fill="#49545E">• 计入 Pass 2 DSA 复用 (η₂=0.9)：上限微降至 <tspan font-weight="700" fill="#99630E">1.323×</tspan></text>
+          </g>
+
+          <line x1="28" y1="860" x2="1532" y2="860" stroke="#E6EBF0" stroke-width="1"/>
+
+          <!-- PANEL (d) -->
+          <g transform="translate(28, 874)">
+            <rect x="0" y="0" width="746" height="288" rx="10" fill="#FFFFFF" stroke="#DCE3EA" stroke-width="1.1"/>
+            <text x="16" y="24" class="sans title">(d) 单 Token 等效层耗时拆解（Amdahl 瓶颈 + 拒绝空泡 + MoE 膨胀）</text>
+            <g stroke="#EFF3F6" stroke-width="1">
+              <line x1="216" y1="42" x2="216" y2="238"/><line x1="322.5" y1="42" x2="322.5" y2="238"/>
+              <line x1="429.0" y1="42" x2="429.0" y2="238"/><line x1="535.5" y1="42" x2="535.5" y2="238"/><line x1="642.0" y1="42" x2="642.0" y2="238"/>
+            </g>
+            <g class="sans" font-size="9.5" fill="#7A8692" text-anchor="middle">
+              <text x="216" y="252">0L</text><text x="322.5" y="252">30L</text><text x="429.0" y="252">60L</text><text x="535.5" y="252">90L</text><text x="642.0" y="252">120L</text>
+            </g>
+            <text x="206" y="64" text-anchor="end" class="sans" font-size="11" font-weight="600" fill="#2C343C">标准 AR 基线</text>
+            <g transform="translate(216, 48)">
+              <rect x="0" y="0" width="92.3" height="24" rx="3" fill="#5C7078"/><text x="46" y="15.5" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#FFFFFF">P 26L</text>
+              <rect x="93.3" y="0" width="98.4" height="24" rx="3" fill="#307098"/><text x="142.5" y="15.5" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#FFFFFF">r=1 28L</text>
+              <rect x="192.7" y="0" width="98.4" height="24" rx="3" fill="#B87C18"/><text x="242" y="15.5" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#FFFFFF">r=2 28L</text>
+              <rect x="292.1" y="0" width="84.2" height="24" rx="3" fill="#7B8C96"/><text x="334" y="15.5" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#FFFFFF">C 24L</text>
+            </g>
+            <text x="652" y="64" class="sans" font-size="10.6" font-weight="700" fill="#37414B">106.0L (1.00×)</text>
+
+            <text x="206" y="102" text-anchor="end" class="sans" font-size="11" font-weight="600" fill="#1F4F70">LoopSpec 极限 (α₁=1.0)</text>
+            <g transform="translate(216, 86)">
+              <rect x="0" y="0" width="92.3" height="24" rx="3" fill="#5C7078"/><text x="46" y="15.5" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#FFFFFF">P 26L</text>
+              <rect x="93.3" y="0" width="98.4" height="24" rx="3" fill="#208088"/><text x="142.5" y="15.5" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#FFFFFF">合批 B 28L</text>
+              <rect x="192.7" y="0" width="84.2" height="24" rx="3" fill="#7B8C96"/><text x="234.8" y="15.5" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#FFFFFF">合批 C 24L</text>
+              <rect x="279" y="0" width="97.3" height="24" rx="3" fill="#EDF7F0" stroke="#449050" stroke-width="1.1" stroke-dasharray="4 2.5"/>
+              <text x="327.6" y="15.5" text-anchor="middle" class="sans" font-size="9.5" font-weight="700" fill="#2F7D3E">仅省 28L</text>
+            </g>
+            <text x="652" y="102" class="sans" font-size="10.6" font-weight="700" fill="#2F8A4E">78.0L (1.359×)</text>
+
+            <text x="206" y="140" text-anchor="end" class="sans" font-size="11" font-weight="600" fill="#2C343C">常规理想 (α₁=0.85, κ=1)</text>
+            <g transform="translate(216, 124)">
+              <rect x="0" y="0" width="276.9" height="24" rx="3" fill="#307098"/><text x="138" y="15.5" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#FFFFFF">稳态步 78.0L (P+B+C)</text>
+              <rect x="277.9" y="0" width="40.5" height="24" rx="3" fill="#E39CA2"/><text x="298" y="15.5" text-anchor="middle" class="sans" font-size="8.8" font-weight="700" fill="#7A242B">+11.7</text>
+            </g>
+            <text x="652" y="140" class="sans" font-size="10.6" font-weight="700" fill="#307098">89.7L (1.18×)</text>
+
+            <text x="206" y="178" text-anchor="end" class="sans" font-size="11" font-weight="600" fill="#99630E">常规 + MoE (B=1, κ=1.17)</text>
+            <g transform="translate(216, 162)">
+              <rect x="0" y="0" width="276.9" height="24" rx="3" fill="#307098"/><text x="138" y="15.5" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#FFFFFF">稳态步 78.0L</text>
+              <rect x="277.9" y="0" width="40.5" height="24" rx="3" fill="#E39CA2"/><text x="298" y="15.5" text-anchor="middle" class="sans" font-size="8.8" font-weight="700" fill="#7A242B">+11.7</text>
+              <rect x="319.4" y="0" width="53.3" height="24" rx="3" fill="#D98B56"/><text x="346" y="15.5" text-anchor="middle" class="sans" font-size="8.8" font-weight="700" fill="#FFFFFF">+15.3</text>
+            </g>
+            <text x="652" y="178" class="sans" font-size="10.6" font-weight="700" fill="#B87C18">105.0L (1.01×)</text>
+
+            <text x="206" y="216" text-anchor="end" class="sans" font-size="11" font-weight="600" fill="#B53535">低命中 + MoE (α₁=0.70)</text>
+            <g transform="translate(216, 200)">
+              <rect x="0" y="0" width="276.9" height="24" rx="3" fill="#307098"/><text x="138" y="15.5" text-anchor="middle" class="sans" font-size="9.5" font-weight="600" fill="#FFFFFF">稳态步 78.0L</text>
+              <rect x="277.9" y="0" width="82.1" height="24" rx="3" fill="#E39CA2"/><text x="319" y="15.5" text-anchor="middle" class="sans" font-size="9" font-weight="700" fill="#7A242B">空泡 +23.4L</text>
+              <rect x="361.0" y="0" width="60.1" height="24" rx="3" fill="#D98B56"/><text x="391" y="15.5" text-anchor="middle" class="sans" font-size="8.8" font-weight="700" fill="#FFFFFF">+17.2</text>
+            </g>
+            <text x="652" y="216" class="sans" font-size="10.6" font-weight="700" fill="#C94A4A">118.6L (0.89×)</text>
+
+            <line x1="592.3" y1="38" x2="592.3" y2="240" stroke="#B87C18" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="592.3" y="34" text-anchor="middle" class="sans" font-size="9.5" font-weight="700" fill="#99630E">AR 基线 106L</text>
+
+            <g transform="translate(18, 265)" class="sans" font-size="10" fill="#49545E">
+              <rect x="0" y="0" width="11" height="11" rx="2" fill="#5C7078"/><text x="15" y="9.5">Prelude (26L)</text>
+              <rect x="96" y="0" width="11" height="11" rx="2" fill="#208088"/><text x="111" y="9.5">合批 Loop (28L)</text>
+              <rect x="206" y="0" width="11" height="11" rx="2" fill="#7B8C96"/><text x="221" y="9.5">Coda (24L)</text>
+              <rect x="292" y="0" width="11" height="11" rx="2" fill="#E39CA2"/><text x="307" y="9.5">拒绝重启空泡 78(1−α₁)</text>
+              <rect x="444" y="0" width="11" height="11" rx="2" fill="#D98B56"/><text x="459" y="9.5">744B MoE 专家访存膨胀 (κ≈1.17)</text>
+            </g>
+          </g>
+
+          <!-- PANEL (e) -->
+          <g id="panel-e" transform="translate(794, 874)">
+            <rect x="0" y="0" width="738" height="288" rx="10" fill="#FFFFFF" stroke="#DCE3EA" stroke-width="1.1"/>
+            <text x="16" y="24" class="sans title">(e) 加速比曲线 S(α₁) 与盈亏平衡分析（理想 vs. Coda-Bypass vs. MoE 修正）</text>
+
+            <rect x="62" y="151.75" width="636" height="82.25" fill="rgba(201,74,74,0.08)"/>
+            <text x="74" y="224" class="sans" font-size="10.5" font-weight="700" fill="#B53535">负加速区（S &lt; 1.00×，慢于标准 AR 解码）</text>
+
+            <g stroke="#E8ECF0" stroke-width="1">
+              <line x1="62" y1="57.75"  x2="698" y2="57.75"/>
+              <line x1="62" y1="104.75" x2="698" y2="104.75"/>
+              <line x1="62" y1="198.75" x2="698" y2="198.75"/>
+            </g>
+
+            <line x1="62" y1="151.75" x2="698" y2="151.75" stroke="#5E6A75" stroke-width="1.3" stroke-dasharray="4 3"/>
+            <text x="694" y="146.5" text-anchor="end" class="sans" font-size="9.5" font-weight="600" fill="#5E6A75">AR 基线 1.00×</text>
+
+            <line x1="62" y1="67.39" x2="698" y2="67.39" stroke="#B87C18" stroke-width="1.3" stroke-dasharray="5 3"/>
+            <text x="694" y="62.5" text-anchor="end" class="sans" font-size="9.8" font-weight="700" fill="#99630E">Amdahl 硬上限 1.359×（含 DSA 复用 1.323×）</text>
+
+            <line x1="62" y1="44" x2="62" y2="234" stroke="#1E242B" stroke-width="1.4"/>
+            <line x1="62" y1="234" x2="698" y2="234" stroke="#1E242B" stroke-width="1.4"/>
+
+            <g class="sans axis-lbl" text-anchor="end">
+              <text x="55" y="61.5">1.4×</text><text x="55" y="108.5">1.2×</text>
+              <text x="55" y="155.5" font-weight="700" fill="#1E242B">1.0×</text><text x="55" y="202.5">0.8×</text>
+            </g>
+            <text x="19" y="142" text-anchor="middle" transform="rotate(-90 19 142)" class="sans axis-title">相对 AR 加速比 (Speedup)</text>
+
+            <g class="sans axis-lbl" text-anchor="middle">
+              <text x="62" y="251">40%</text><text x="168" y="251">50%</text><text x="274" y="251">60%</text>
+              <text x="380" y="251">70%</text><text x="486" y="251">80%</text><text x="592" y="251">90%</text><text x="698" y="251">100%</text>
+            </g>
+            <text x="380" y="273" text-anchor="middle" class="sans axis-title">深度 1 浅层草稿接受率 α₁ = 1 − TV(p₁, p₂)</text>
+
+            <polyline points="62,161.2 168,149.4 274,136.7 380,122.4 486,106.2 539,97.5 592,88.1 645,78.0 698,67.4" fill="none" stroke="#208088" stroke-width="2" stroke-dasharray="6 3.5"/>
+            <polyline points="62,187.2 168,173.8 274,158.6 317.5,151.75 380,141.2 486,120.7 539,109.0 592,96.5 645,82.7 698,67.4" fill="none" stroke="#307098" stroke-width="2.5"/>
+            <g fill="#307098" stroke="#FFFFFF" stroke-width="1">
+              <rect x="58.5" y="183.7" width="7" height="7"/><rect x="164.5" y="170.3" width="7" height="7"/><rect x="270.5" y="155.1" width="7" height="7"/>
+              <rect x="376.5" y="137.7" width="7" height="7"/><rect x="482.5" y="117.2" width="7" height="7"/><rect x="535.5" y="105.5" width="7" height="7"/>
+              <rect x="588.5" y="93.0" width="7" height="7"/><rect x="694.5" y="63.9" width="7" height="7"/>
+            </g>
+            <polyline points="62,216.1 168,204.9 274,191.7 380,176.9 486,159.3 527.3,151.75 539,149.4 592,138.6 645,126.8 698,113.7" fill="none" stroke="#C94A4A" stroke-width="2.5"/>
+            <g fill="#C94A4A" stroke="#FFFFFF" stroke-width="1">
+              <circle cx="62" cy="216.1" r="3.8"/><circle cx="168" cy="204.9" r="3.8"/><circle cx="274" cy="191.7" r="3.8"/>
+              <circle cx="380" cy="176.9" r="3.8"/><circle cx="486" cy="159.3" r="3.8"/><circle cx="539" cy="149.4" r="3.8"/>
+              <circle cx="592" cy="138.6" r="3.8"/><circle cx="698" cy="113.7" r="3.8"/>
+            </g>
+
+            <circle cx="317.5" cy="151.75" r="5" fill="#FFFFFF" stroke="#307098" stroke-width="2.2"/>
+            <line x1="317.5" y1="156.8" x2="317.5" y2="196" stroke="#307098" stroke-width="1" stroke-dasharray="2.5 2"/>
+            <rect x="276" y="196" width="83" height="16" rx="3.5" fill="#FFFFFF" fill-opacity="0.92" stroke="#307098" stroke-width="0.8"/>
+            <text x="317.5" y="207.5" text-anchor="middle" class="sans" font-size="9.3" font-weight="700" fill="#1F4F70">理想平衡 64.1%</text>
+
+            <circle cx="527.3" cy="151.75" r="5" fill="#FFFFFF" stroke="#C94A4A" stroke-width="2.2"/>
+            <line x1="527.3" y1="156.8" x2="527.3" y2="180" stroke="#C94A4A" stroke-width="1" stroke-dasharray="2.5 2"/>
+            <rect x="490" y="180" width="86" height="16" rx="3.5" fill="#FFFFFF" fill-opacity="0.92" stroke="#C94A4A" stroke-width="0.8"/>
+            <text x="533" y="191.5" text-anchor="middle" class="sans" font-size="9.3" font-weight="700" fill="#B53535">MoE 平衡 83.9%</text>
+
+            <text x="692" y="103" text-anchor="end" class="sans" font-size="9.8" font-weight="700" fill="#B53535">MoE 极限 1.16×</text>
+            <text x="546" y="126" text-anchor="middle" class="sans" font-size="9.3" font-weight="700" fill="#1F4F70">α₁=85%: 1.18×</text>
+            <line x1="539" y1="113" x2="543" y2="117" stroke="#307098" stroke-width="0.9"/>
+
+            <rect x="72" y="50" width="268" height="68" rx="6" fill="#FFF8F0" fill-opacity="0.95" stroke="#DFCBB0" stroke-width="1"/>
+            <line x1="84" y1="67" x2="108" y2="67" stroke="#307098" stroke-width="2.5"/>
+            <rect x="92.5" y="63.5" width="7" height="7" fill="#307098" stroke="#FFFFFF" stroke-width="0.8"/>
+            <text x="116" y="70.5" class="sans" font-size="10.2" font-weight="600" fill="#1E242B">理想 LoopSpec（κ = 1）</text>
+            <line x1="84" y1="86" x2="108" y2="86" stroke="#208088" stroke-width="2" stroke-dasharray="5 3"/>
+            <text x="116" y="89.5" class="sans" font-size="10.2" font-weight="600" fill="#1E242B">Coda-Bypass 变体（层 54 草稿头）</text>
+            <line x1="84" y1="105" x2="108" y2="105" stroke="#C94A4A" stroke-width="2.5"/>
+            <circle cx="96" cy="105" r="3.5" fill="#C94A4A" stroke="#FFFFFF" stroke-width="0.8"/>
+            <text x="116" y="108.5" class="sans" font-size="10.2" font-weight="600" fill="#1E242B">744B MoE 实际（B = 1, κ = 1.17）</text>
+
+            <!-- Dynamic interactive marker overlay -->
+            <g id="live-marker">
+              <line id="lm-vline" x1="539" y1="46" x2="539" y2="234" stroke="#8A5708" stroke-width="1.2" stroke-dasharray="3 2.5" opacity="0.85"/>
+              <circle id="lm-dot" cx="539" cy="149.4" r="6.5" fill="#B87C18" stroke="#FFFFFF" stroke-width="2"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Interactive Speedup Explorer -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-3">
+        <div>
+          <h2 class="text-sm font-bold text-[var(--foreground)]">交互式加速比参数灵敏度分析器（实时联动图 e 金色标点）</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">拖动下方参数，直观查看 GLM-5.4 架构下 LoopSpec 的期望步数、等效层耗时与盈亏平衡变化</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 text-xs">
+          <button data-preset="low" class="preset-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-85 cursor-pointer">低命中+MoE (0.70)</button>
+          <button data-preset="typical" class="preset-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-85 cursor-pointer">常规+MoE (0.85)</button>
+          <button data-preset="ideal" class="preset-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-85 cursor-pointer">理想无膨胀 (0.85, κ=1)</button>
+          <button data-preset="dsa" class="preset-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-85 cursor-pointer">含 Pass2 DSA 复用 (η₂=0.9)</button>
+          <button data-preset="ceiling" class="preset-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-85 cursor-pointer">理论极限 (1.00, κ=1)</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs">
+        <label class="space-y-1.5">
+          <div class="flex justify-between">
+            <span class="text-[var(--muted-foreground)]">深度-1 接受率 α₁</span>
+            <span id="val-alpha" class="font-mono font-bold tabular-nums">85.0%</span>
+          </div>
+          <input id="sl-alpha" type="range" min="40" max="100" step="1" value="85" class="w-full accent-[var(--primary)]" />
+        </label>
+
+        <label class="space-y-1.5">
+          <div class="flex justify-between">
+            <span class="text-[var(--muted-foreground)]">MoE 访存膨胀 κ_step</span>
+            <span id="val-kappa" class="font-mono font-bold tabular-nums">1.17×</span>
+          </div>
+          <input id="sl-kappa" type="range" min="100" max="135" step="1" value="117" class="w-full accent-[var(--primary)]" />
+        </label>
+
+        <label class="space-y-1.5">
+          <div class="flex justify-between">
+            <span class="text-[var(--muted-foreground)]">Pass 2 DSA 节能 η₂</span>
+            <span id="val-eta" class="font-mono font-bold tabular-nums">1.00</span>
+          </div>
+          <input id="sl-eta" type="range" min="80" max="100" step="1" value="100" class="w-full accent-[var(--primary)]" />
+        </label>
+
+        <div class="flex items-center justify-between md:justify-start md:gap-3 pt-1">
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input id="cb-bypass" type="checkbox" class="accent-[var(--primary)] w-4 h-4" />
+            <span class="text-[var(--foreground)] font-medium">启用 Coda-Bypass（空泡步 54L）</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Live Metrics Strip -->
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-3 pt-1">
+        <div class="rounded-lg border border-[var(--card-border)] bg-[var(--background)] p-3">
+          <div class="text-xs text-[var(--muted-foreground)]">实时加速比 S</div>
+          <div id="out-speedup" class="text-xl font-bold font-mono tabular-nums mt-0.5">1.010×</div>
+          <div id="out-verdict" class="text-xs mt-0.5 text-[var(--muted-foreground)]">几乎零收益</div>
+        </div>
+        <div class="rounded-lg border border-[var(--card-border)] bg-[var(--background)] p-3">
+          <div class="text-xs text-[var(--muted-foreground)]">每 token 等效层数</div>
+          <div id="out-layers" class="text-xl font-bold font-mono tabular-nums mt-0.5">105.0 L</div>
+          <div id="out-ar" class="text-xs mt-0.5 text-[var(--muted-foreground)]">AR 基线 106.0 L</div>
+        </div>
+        <div class="rounded-lg border border-[var(--card-border)] bg-[var(--background)] p-3">
+          <div class="text-xs text-[var(--muted-foreground)]">每步提交 τ = 1/(2−α₁)</div>
+          <div id="out-tau" class="text-xl font-bold font-mono tabular-nums mt-0.5">0.870</div>
+          <div id="out-steps" class="text-xs mt-0.5 text-[var(--muted-foreground)]">平均 1.15 步/tok</div>
+        </div>
+        <div class="rounded-lg border border-[var(--card-border)] bg-[var(--background)] p-3">
+          <div class="text-xs text-[var(--muted-foreground)]">当前配置盈亏平衡 α₁</div>
+          <div id="out-be" class="text-xl font-bold font-mono tabular-nums mt-0.5">83.9%</div>
+          <div class="text-xs mt-0.5 text-[var(--muted-foreground)]">低于此值即慢于 AR</div>
+        </div>
+        <div class="rounded-lg border border-[var(--card-border)] bg-[var(--background)] p-3">
+          <div class="text-xs text-[var(--muted-foreground)]">当前配置理论上限</div>
+          <div id="out-cap" class="text-xl font-bold font-mono tabular-nums mt-0.5">1.162×</div>
+          <div class="text-xs mt-0.5 text-[var(--muted-foreground)]">α₁ = 100% 时硬天花板</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const slAlpha = document.getElementById('sl-alpha');
+    const slKappa = document.getElementById('sl-kappa');
+    const slEta = document.getElementById('sl-eta');
+    const cbBypass = document.getElementById('cb-bypass');
+
+    function update() {
+      const a = Number(slAlpha.value) / 100;
+      const k = Number(slKappa.value) / 100;
+      const eta = Number(slEta.value) / 100;
+      const bypass = cbBypass.checked;
+
+      document.getElementById('val-alpha').textContent = (a * 100).toFixed(1) + '%';
+      document.getElementById('val-kappa').textContent = k.toFixed(2) + '×';
+      document.getElementById('val-eta').textContent = eta.toFixed(2);
+
+      const L_AR = 26 + 28 * (1 + eta) + 24;
+      const bubbleCost = bypass ? 54 : 78;
+      // Steady-state accept step (prob a) pays 78*k; reject bubble step (prob 1-a) pays bubbleCost (M=1, no MoE batch dilation on bubble!)
+      // Wait: for exact consistency with report Table 6 (S = 106 / [78*(2-a)*k] when bypass=false):
+      const L_eff = bypass
+        ? (78 * k + bubbleCost * (1 - a))
+        : (78 * (2 - a) * k);
+      const S = L_AR / L_eff;
+      const cap = L_AR / (78 * k);
+      const ec = 2 - a;
+      const tau = 1 / ec;
+
+      let be;
+      if (bypass) {
+        be = 1 - (L_AR - 78 * k) / 54;
+      } else {
+        be = 2 - L_AR / (78 * k);
+      }
+
+      const outS = document.getElementById('out-speedup');
+      const outV = document.getElementById('out-verdict');
+      outS.textContent = S.toFixed(3) + '×';
+      if (S < 0.995) {
+        outS.style.color = 'var(--error)';
+        outV.textContent = '负加速（慢于 AR ' + ((1 - S) * 100).toFixed(1) + '%）';
+      } else if (S < 1.08) {
+        outS.style.color = 'var(--warning)';
+        outV.textContent = '微弱/接近零收益';
+      } else {
+        outS.style.color = 'var(--success)';
+        outV.textContent = '正加速（受限于 ' + cap.toFixed(3) + '× 上限）';
+      }
+
+      document.getElementById('out-layers').textContent = L_eff.toFixed(1) + ' L';
+      document.getElementById('out-ar').textContent = 'AR 基线 ' + L_AR.toFixed(1) + ' L';
+      document.getElementById('out-tau').textContent = tau.toFixed(3);
+      document.getElementById('out-steps').textContent = '平均 ' + ec.toFixed(2) + ' 步/tok';
+      document.getElementById('out-be').textContent = be > 1 ? '>100% (不可达)' : (Math.max(0, be) * 100).toFixed(1) + '%';
+      document.getElementById('out-cap').textContent = cap.toFixed(3) + '×';
+
+      // Move live marker on Panel (e): x(a) = 62 + (a - 0.40)/0.60 * 636; y(S) = 234 - (S - 0.65)/0.80 * 188
+      const px = 62 + ((a - 0.40) / 0.60) * 636;
+      const clampedS = Math.max(0.65, Math.min(1.45, S));
+      const py = 234 - ((clampedS - 0.65) / 0.80) * 188;
+      document.getElementById('lm-vline').setAttribute('x1', px.toFixed(1));
+      document.getElementById('lm-vline').setAttribute('x2', px.toFixed(1));
+      document.getElementById('lm-dot').setAttribute('cx', px.toFixed(1));
+      document.getElementById('lm-dot').setAttribute('cy', py.toFixed(1));
+    }
+
+    [slAlpha, slKappa, slEta, cbBypass].forEach(el => el.addEventListener('input', update));
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = btn.dataset.preset;
+        cbBypass.checked = false;
+        if (p === 'low') { slAlpha.value = 70; slKappa.value = 117; slEta.value = 100; }
+        else if (p === 'typical') { slAlpha.value = 85; slKappa.value = 117; slEta.value = 100; }
+        else if (p === 'ideal') { slAlpha.value = 85; slKappa.value = 100; slEta.value = 100; }
+        else if (p === 'dsa') { slAlpha.value = 85; slKappa.value = 100; slEta.value = 90; }
+        else if (p === 'ceiling') { slAlpha.value = 100; slKappa.value = 100; slEta.value = 100; }
+        update();
+      });
+    });
+
+    document.getElementById('btn-export-svg').addEventListener('click', () => {
+      const svg = document.getElementById('loopspec-svg');
+      const clone = svg.cloneNode(true);
+      const lm = clone.querySelector('#live-marker');
+      if (lm) lm.remove();
+      const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(clone);
+      const blob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'loopspec_glm5.4_pipeline.svg';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    update();
+  </script>
+</body>
+</html>

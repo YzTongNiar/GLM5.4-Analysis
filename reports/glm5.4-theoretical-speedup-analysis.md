@@ -134,6 +134,10 @@ $$S_{\text{GLM-5.4}} = \frac{L_{\text{AR}}}{T_{\text{step}}^{\text{ideal}}} \cdo
 
 ### 4.2 LoopSpec 严格推导（$d_1 = 1, R = 2$）
 
+![LoopSpec 在 GLM-5.4 下的流水线流程与加速比分析](../assets/glm5.4-loopspec-pipeline.png)
+
+> 矢量源文件：[glm5.4-loopspec-pipeline.svg](../diagrams/glm5.4-loopspec-pipeline.svg) ｜ 离线交互式加速比分析：[glm5.4-loopspec-interactive.html](../assets/glm5.4-loopspec-interactive.html)
+
 追踪任意连续两步的状态转移（设深度 1 草稿的接受率为 $\alpha_1 = 1 - \mathrm{TV}(p_1, p_2)$）：
 - **Step $t$（验证步，耗时 78 层）**：$\mathcal{P}(\hat{x}_{t+1}) + \mathcal{B}(x_t:1\to 2,\ \hat{x}_{t+1}:0\to 1) + \mathcal{C}(x_t@2,\ \hat{x}_{t+1}@1)$。提交 1 个 token（命中则交 $\hat{x}_{t+1}$，未命中则交残差重采样真值 $x_{t+1}^*$）。
   - **若接受（概率 $\alpha_1$）**：$\hat{x}_{t+1}$ 已位于 $r=1$，Step $t+1$ 直接是下一次验证步（间隔 **1 步**）。
@@ -153,6 +157,10 @@ $$S_{\text{LoopSpec}}^{\text{ideal}}(\alpha_1) = \frac{106}{78\,(2 - \alpha_1)} 
 ---
 
 ### 4.3 LoopAhead 严格推导（$d_1 = 1, R = 2$, 前瞻长度 $K$）
+
+![LoopAhead 在 GLM-5.4 下的流水线流程与加速比分析](../assets/glm5.4-loopahead-pipeline.png)
+
+> 矢量源文件：[glm5.4-loopahead-pipeline.svg](../diagrams/glm5.4-loopahead-pipeline.svg) ｜ 离线交互式加速比分析：[glm5.4-loopahead-interactive.html](../assets/glm5.4-loopahead-interactive.html)
 
 #### 1. 因果依赖与逐步轨迹验证
 
@@ -195,6 +203,10 @@ $$S_{\text{LoopSpec}}^{\text{ideal}}(\alpha_1) = \frac{106}{78\,(2 - \alpha_1)} 
 ---
 
 ### 4.4 LoopFill 严格推导（$T = 2, d_1 = 1, k = 2$）
+
+![LoopFill 在 GLM-5.4 下的流水线流程与加速比分析](../assets/glm5.4-loopfill-pipeline.png)
+
+> 矢量源文件：[glm5.4-loopfill-pipeline.svg](../diagrams/glm5.4-loopfill-pipeline.svg) ｜ 离线交互式加速比分析：[glm5.4-loopfill-interactive.html](../assets/glm5.4-loopfill-interactive.html)
 
 按 LoopFill Section 4 的启动间隔分析，任意正确输出 token $o_i$ 相对 $o_{i-1}$ 的流水线启动延迟 $\delta_i$ 仅有三种互斥情形：
 1. **后缀树命中（含 Requery，概率 $p_s$）**：$\delta = 0$ 步（与父节点同批入队、同批完成 Pass 1/2 并同步骤提交）。

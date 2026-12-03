@@ -14,6 +14,12 @@
 
 **[GLM-5.4 理论加速比分析：LoopSpec、LoopAhead 与 LoopFill](reports/glm5.4-theoretical-speedup-analysis.md)**：结合 GLM-5.4 架构（Loop=2、Prelude 26 层 / Loop 28 层×2 / Coda 24 层及 744B MoE 特性）推导三种方法的理论加速比、Amdahl 上限与工程落地方案。
 
+GLM-5.4 流水线加速比流程图（参考 LoopSpec 论文 Fig. 1–3 风格，按物理层数等比绘制）：
+
+- **LoopSpec**：[高清图 PNG](assets/glm5.4-loopspec-pipeline.png) ｜ [矢量图 SVG](diagrams/glm5.4-loopspec-pipeline.svg) ｜ [交互式分析 HTML](assets/glm5.4-loopspec-interactive.html)
+- **LoopAhead**：[高清图 PNG](assets/glm5.4-loopahead-pipeline.png) ｜ [矢量图 SVG](diagrams/glm5.4-loopahead-pipeline.svg) ｜ [交互式分析 HTML](assets/glm5.4-loopahead-interactive.html)
+- **LoopFill**：[高清图 PNG](assets/glm5.4-loopfill-pipeline.png) ｜ [矢量图 SVG](diagrams/glm5.4-loopfill-pipeline.svg) ｜ [交互式分析 HTML](assets/glm5.4-loopfill-interactive.html)
+
 **[LoopSpec 实验洞察：接受长度、投机步数与停止条件](reports/loopspec-code-insights.md)**：按固定版本源码解释 `accept_len` 公式、逐 cycle 提交、分支复用及 EOS/预算停止，并区分等效长度与实测加速。
 
 **[单页洞察 PPT：LoopFill 投机推理流程](reports/loopfill-speculative-decoding.html)**
@@ -49,14 +55,23 @@ GLM5.4-Analysis/
 │   ├── loop-decoding-comparison.png
 │   ├── loop-decoding-comparison.html
 │   ├── loopfill-interactive-guide.html
-│   └── loopfill-speculative-decoding.png
+│   ├── loopfill-speculative-decoding.png
+│   ├── glm5.4-loopspec-pipeline.png
+│   ├── glm5.4-loopspec-interactive.html
+│   ├── glm5.4-loopahead-pipeline.png
+│   ├── glm5.4-loopahead-interactive.html
+│   ├── glm5.4-loopfill-pipeline.png
+│   └── glm5.4-loopfill-interactive.html
 ├── apps/
 │   └── loopfill-guide/（交互导读源码）
 └── diagrams/
     ├── loop-decoding-comparison.json
     ├── loopfill-speculative-decoding.json
     ├── loopfill-speculative-decoding.svg
-    └── loopfill-speculative-decoding.drawio
+    ├── loopfill-speculative-decoding.drawio
+    ├── glm5.4-loopspec-pipeline.svg
+    ├── glm5.4-loopahead-pipeline.svg
+    └── glm5.4-loopfill-pipeline.svg
 ```
 
 - `papers/`：原始论文，仅用于学习与研究，版权归原作者及出版方所有。
