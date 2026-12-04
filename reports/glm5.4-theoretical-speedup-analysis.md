@@ -109,16 +109,9 @@ $$L_{\text{AR}} = L_P + R \cdot L_B + L_C = 26 + 2 \times 28 + 24 = 106$$
 
 在标准 AR 解码与 Loop 流水线解码中，每个稳态步的层执行拓扑如下：
 
-```mermaid
-flowchart LR
-    subgraph AR["标准 AR 解码（每 token = 106 层）"]
-        A1["Prelude (26层)"] --> A2["Loop Pass 1 (28层)"] --> A3["Loop Pass 2 (28层)"] --> A4["Coda (24层)"]
-    end
+![GLM-5.4 标准 AR 与稳态 Loop 流水线执行结构对比](../assets/glm5.4-pipeline-structure.png)
 
-    subgraph PIPE["GLM-5.4 稳态流水线步（每步 = 78 层，合批复用 Loop 权重）"]
-        P1["Prelude (26层)<br/>新草稿入队 (depth 0)"] --> P2["Batched Loop (28层)<br/>旧块 Pass 2 (1→2) + 新块 Pass 1 (0→1)"] --> P3["Batched Coda (24层)<br/>旧块验证 (@2) + 新块浅层草稿 (@1)"]
-    end
-```
+> 矢量源文件：[glm5.4-pipeline-structure.svg](../diagrams/glm5.4-pipeline-structure.svg)
 
 **关键物理事实**：
 - 在同一张量并行（TP）组内，Prelude（26 层）、Loop（28 层）、Coda（24 层）的权重物理独立，无法通过算子并行节省 HBM 带宽。
