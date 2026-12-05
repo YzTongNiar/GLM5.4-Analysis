@@ -1,0 +1,297 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 412" width="1080" height="412" role="img" aria-label="LoopAhead Section 3.1 LookAhead Drafter (LAD) Forward Pass">
+  <defs>
+    <style>
+      .sans { font-family: 'Segoe UI', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif; }
+      .math { font-family: 'Georgia', 'Times New Roman', serif; font-style: italic; }
+      .math-b { font-family: 'Georgia', 'Times New Roman', serif; font-style: italic; font-weight: 700; }
+      .zone-hdr { font-size: 11.5px; font-weight: 700; fill: #556270; }
+      .zone-hdr-lad { font-size: 11.5px; font-weight: 700; fill: #2E6B9E; }
+      .pill-w { font-size: 10.5px; font-weight: 700; fill: #FFFFFF; }
+      .pill-sm { font-size: 9.8px; font-weight: 700; fill: #FFFFFF; }
+      .body-dark { font-size: 11px; font-weight: 500; fill: #1E242B; }
+      .body-sub { font-size: 9.8px; font-weight: 500; fill: #6E7B88; }
+      .micro { font-size: 9.8px; font-weight: 600; }
+      .not-title { font-size: 12px; font-weight: 700; fill: #1E242B; }
+      .not-txt { font-size: 10.5px; font-weight: 500; fill: #2E3740; }
+    </style>
+
+    <marker id="arr-lad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 1 1.6 L 8.3 5 L 1 8.4 z" fill="#2E6B9E"/>
+    </marker>
+    <marker id="arr-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#9E6612"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 1 1.6 L 8.3 5 L 1 8.4 z" fill="#1F828E"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M 1 1.8 L 8.2 5 L 1 8.2 z" fill="#6A7C8E"/>
+    </marker>
+  </defs>
+
+  <!-- Pure White Canvas -->
+  <rect x="0" y="0" width="1080" height="412" fill="#FFFFFF"/>
+
+  <!-- ==================== TOP WARM-CREAM BANNER ==================== -->
+  <rect x="24" y="14" width="1032" height="42" rx="8" fill="#FCF9F2" stroke="#2A2A2A" stroke-width="1.15"/>
+  <text x="540" y="39.5" text-anchor="middle" class="sans" font-size="12.5" fill="#1E242B">
+    <tspan font-weight="700">LoopAhead §3.1 · Early-Loop LookAhead Drafting (LAD)</tspan>
+    <tspan fill="#6E7B88" font-size="11.5">   ·   </tspan>
+    <tspan class="math" font-size="12.5" fill="#1E242B">h̃</tspan><tspan class="sans" font-size="9" dy="3">t,j</tspan><tspan dy="-3"> = </tspan><tspan class="math" font-size="12.5">h</tspan><tspan class="sans" font-size="9" dy="3">t</tspan><tspan class="sans" font-size="8.5" dy="-7">(r)</tspan><tspan dy="4"> + </tspan><tspan class="math" font-size="12.5">D</tspan><tspan class="sans" font-size="9" dy="3">φ,j</tspan><tspan dy="-3">(</tspan><tspan class="math-b" font-size="12.5">H</tspan><tspan class="sans" font-size="9" dy="3">t</tspan><tspan class="sans" font-size="8.5" dy="-7">(r)</tspan><tspan dy="4">, </tspan><tspan class="math" font-size="12.5">E</tspan><tspan>(</tspan><tspan class="math" font-size="12.5">a</tspan><tspan class="sans" font-size="9" dy="3">t</tspan><tspan dy="-3">))</tspan>
+    <tspan fill="#AE7316" font-weight="700" font-size="11.5">   ·   Eq. (1)–(3)</tspan>
+  </text>
+
+  <!-- ==================== ZONE BACKGROUNDS & HEADERS ==================== -->
+  <!-- Zone 1: Inputs -->
+  <text x="126" y="75" text-anchor="middle" class="sans zone-hdr">Inputs</text>
+  <rect x="24" y="84" width="204" height="254" rx="10" fill="#F2F5F8"/>
+
+  <!-- Zone 2: LAD Forward Pass -->
+  <text x="515" y="75" text-anchor="middle" class="sans zone-hdr-lad">
+    LookAhead Drafter (LAD · <tspan class="math" font-weight="400" font-size="12.5">D</tspan><tspan font-size="8.5" font-weight="600" dy="2.5">φ</tspan><tspan dy="-2.5">) — Single Forward Pass</tspan>
+  </text>
+  <rect x="250" y="84" width="530" height="254" rx="10" fill="#F2F5F8" stroke="#2E6B9E" stroke-width="1.2" stroke-dasharray="5 3.5"/>
+
+  <!-- Zone 3: Outputs -->
+  <text x="929" y="75" text-anchor="middle" class="sans zone-hdr">Outputs</text>
+  <rect x="802" y="84" width="254" height="254" rx="10" fill="#F2F5F8"/>
+
+  <!-- ==================== ARROWS LAYER ==================== -->
+  <g id="layer-arrows">
+    <!-- Skip connection: Top of I1 -> Top Corridor y=98 -> Residual (+) -->
+    <path d="M 126 114 L 126 103 Q 126 98 131 98 L 737 98 Q 742 98 742 103 L 742 192"
+      fill="none" stroke="#2E6B9E" stroke-width="1.45" marker-end="url(#arr-lad)"/>
+    <rect x="466" y="88.5" width="86" height="19" rx="9.5" fill="#FFFFFF" stroke="#2E6B9E" stroke-width="1.1"/>
+    <text x="509" y="101.5" text-anchor="middle" class="sans micro" fill="#2E6B9E">
+      skip: <tspan class="math" font-weight="400" font-size="11.2">h</tspan><tspan font-size="7.8" dy="2.5">t</tspan><tspan font-size="7.4" dy="-6">(r)</tspan><tspan dy="3.5"></tspan>
+    </text>
+
+    <!-- I1 -> I2 (Frozen W_out derivation) -->
+    <line x1="126" y1="188" x2="126" y2="239" stroke="#6A7C8E" stroke-width="1.35" stroke-dasharray="3.5 2.5" marker-end="url(#arr-slate)"/>
+    <rect x="78" y="203" width="96" height="20" rx="5" fill="#6A7C8E"/>
+    <text x="126" y="216.2" text-anchor="middle" class="sans pill-sm">
+      Frozen <tspan class="math" font-weight="400" font-size="11">W</tspan><tspan font-size="7.5" font-weight="600" dy="2.5">out</tspan><tspan dy="-2.5"></tspan>
+    </text>
+
+    <!-- I1 -> M1 (Context Proj) -->
+    <line x1="216" y1="157" x2="262" y2="157" stroke="#2E6B9E" stroke-width="1.5" marker-end="url(#arr-lad)"/>
+
+    <!-- I2 -> M2 (Future Queries) -->
+    <line x1="216" y1="281" x2="262" y2="281" stroke="#9E6612" stroke-width="1.5" marker-end="url(#arr-acc)"/>
+
+    <!-- M1 -> M2 (latest c_t) -->
+    <line x1="322" y1="188" x2="322" y2="239" stroke="#2E6B9E" stroke-width="1.35" marker-end="url(#arr-lad)"/>
+    <rect x="291" y="204.5" width="62" height="18" rx="9" fill="#FFFFFF" stroke="#2E6B9E" stroke-width="1"/>
+    <text x="322" y="216.5" text-anchor="middle" class="sans micro" fill="#2E6B9E">
+      latest <tspan class="math" font-weight="400" font-size="11.2">c</tspan><tspan font-size="7.8" dy="2.5">t</tspan><tspan dy="-2.5"></tspan>
+    </text>
+
+    <!-- M1 -> M3 (Causal Transformer Context Slot) -->
+    <path d="M 378 157 L 393 157 Q 398 157 398 162 L 398 187 Q 398 192 403 192 L 414 192"
+      fill="none" stroke="#2E6B9E" stroke-width="1.45" marker-end="url(#arr-lad)"/>
+
+    <!-- M2 -> M3 (Causal Transformer Query Slot) -->
+    <path d="M 378 281 L 393 281 Q 398 281 398 276 L 398 240 Q 398 235 403 235 L 414 235"
+      fill="none" stroke="#9E6612" stroke-width="1.45" marker-end="url(#arr-acc)"/>
+
+    <!-- M3 -> M4 (Out Proj) -->
+    <line x1="600" y1="212" x2="620" y2="212" stroke="#1F828E" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+
+    <!-- M4 -> Residual (+) -->
+    <line x1="706" y1="212" x2="722" y2="212" stroke="#1F828E" stroke-width="1.5" marker-end="url(#arr-teal)"/>
+
+    <!-- Residual (+) -> O1 (Frozen W_out) -->
+    <line x1="758" y1="212" x2="810" y2="212" stroke="#2E6B9E" stroke-width="1.55" marker-end="url(#arr-lad)"/>
+    <rect x="762" y="189" width="48" height="18" rx="4" fill="#FFFFFF"/>
+    <text x="786" y="201.5" text-anchor="middle" class="sans micro" fill="#2E6B9E">
+      <tspan class="math" font-weight="400" font-size="11.8">h̃</tspan><tspan font-size="7.8" dy="2.5">t,1:K</tspan><tspan dy="-2.5"></tspan>
+    </text>
+
+    <!-- O1 -> 3 Stacked Draft Token Pills (Signature LoopAhead Curved Fan-out) -->
+    <path d="M 910 212 L 921 212 Q 926 212 926 207 L 926 151 Q 926 146 931 146 L 940 146"
+      fill="none" stroke="#2E6B9E" stroke-width="1.4" marker-end="url(#arr-lad)"/>
+    <line x1="910" y1="212" x2="940" y2="212" stroke="#2E6B9E" stroke-width="1.4" marker-end="url(#arr-lad)"/>
+    <path d="M 910 212 L 921 212 Q 926 212 926 217 L 926 271 Q 926 276 931 276 L 940 276"
+      fill="none" stroke="#2E6B9E" stroke-width="1.4" marker-end="url(#arr-lad)"/>
+  </g>
+
+  <!-- ==================== BLOCKS & PILLS LAYER ==================== -->
+  <g id="layer-blocks">
+    <!-- I1: Early-Loop Context States -->
+    <rect x="36" y="114" width="180" height="74" rx="8" fill="#FFFFFF" stroke="#2E6B9E" stroke-width="1.4"/>
+    <rect x="46" y="122" width="160" height="20" rx="5" fill="#2E6B9E"/>
+    <text x="126" y="135.5" text-anchor="middle" class="sans pill-sm">
+      Early-Loop States (<tspan class="math" font-weight="400" font-size="11">r</tspan>)
+    </text>
+    <text x="126" y="160.5" text-anchor="middle" class="sans body-dark" font-size="11.5">
+      <tspan class="math-b" font-size="12">H</tspan><tspan font-size="8" dy="2.5">t</tspan><tspan font-size="7.5" dy="-6">(r)</tspan><tspan dy="3.5"> = [</tspan><tspan class="math" font-size="12">h</tspan><tspan font-size="7.5" dy="2.5">t−w+1</tspan><tspan font-size="7.5" dy="-6">(r)</tspan><tspan dy="3.5">, …, </tspan><tspan class="math" font-size="12">h</tspan><tspan font-size="8" dy="2.5">t</tspan><tspan font-size="7.5" dy="-6">(r)</tspan><tspan dy="3.5">]</tspan>
+    </text>
+    <text x="126" y="177.5" text-anchor="middle" class="sans body-sub">
+      <tspan class="math" font-size="10.8" fill="#6E7B88">w</tspan> cached depth-<tspan class="math" font-size="10.8" fill="#6E7B88">r</tspan> states
+    </text>
+
+    <!-- I2: Native Anchor Embedding (Double-bordered Gold Pill matching reference) -->
+    <rect x="36" y="242" width="180" height="78" rx="8" fill="#FFFFFF" stroke="#9E6612" stroke-width="1.4"/>
+    <rect x="65.6" y="249.6" width="120.8" height="25.8" rx="7.5" fill="none" stroke="#9E6612" stroke-width="1.45"/>
+    <rect x="68" y="252" width="116" height="21" rx="5.5" fill="#B37921"/>
+    <text x="126" y="266" text-anchor="middle" class="sans pill-w">
+      Native Anchor <tspan class="math" font-weight="400" font-size="11.8">a</tspan><tspan font-size="8" font-weight="600" dy="2.5">t</tspan><tspan dy="-2.5"></tspan>
+    </text>
+    <text x="126" y="294.5" text-anchor="middle" class="sans body-dark" font-size="11.5">
+      <tspan class="math" font-size="12">E</tspan>(<tspan class="math" font-size="12">a</tspan><tspan font-size="8.2" dy="2.5">t</tspan><tspan dy="-2.5">)</tspan><tspan class="sans body-sub">  ·  Frozen </tspan><tspan class="math" font-size="11" fill="#6E7B88">E</tspan>
+    </text>
+    <text x="126" y="311" text-anchor="middle" class="sans body-sub">
+      position <tspan class="math" font-size="10.8" fill="#6E7B88">t</tspan>
+    </text>
+
+    <!-- M1: Context Proj -->
+    <rect x="266" y="126" width="112" height="62" rx="8" fill="#FFFFFF" stroke="#2E6B9E" stroke-width="1.3"/>
+    <rect x="274" y="133" width="96" height="19" rx="5" fill="#2E6B9E"/>
+    <text x="322" y="146" text-anchor="middle" class="sans pill-sm">Context Proj</text>
+    <text x="322" y="166.5" text-anchor="middle" class="sans body-dark" font-size="10.8">
+      <tspan class="math" font-size="11.5">d</tspan><tspan font-size="7.8" dy="2.5">tgt</tspan><tspan dy="-2.5"> → </tspan><tspan class="math" font-size="11.5">d</tspan><tspan font-size="7.8" dy="2.5">lad</tspan><tspan dy="-2.5"></tspan>
+    </text>
+    <text x="322" y="181.5" text-anchor="middle" class="sans" font-size="10.2" fill="#2E6B9E">
+      <tspan class="math-b" font-size="11">C</tspan><tspan font-size="7.5" dy="2.2">t</tspan><tspan dy="-2.2"> = [</tspan><tspan class="math" font-size="11">c</tspan><tspan font-size="7.2" dy="2.2">t−w+1</tspan><tspan dy="-2.2">…</tspan><tspan class="math" font-size="11">c</tspan><tspan font-size="7.5" dy="2.2">t</tspan><tspan dy="-2.2">]</tspan>
+    </text>
+
+    <!-- M2: Future Queries -->
+    <rect x="266" y="242" width="112" height="78" rx="8" fill="#FFFFFF" stroke="#B37921" stroke-width="1.3"/>
+    <rect x="274" y="249" width="96" height="19" rx="5" fill="#B37921"/>
+    <text x="322" y="262" text-anchor="middle" class="sans pill-sm">Future Queries</text>
+    <text x="322" y="287" text-anchor="middle" class="sans body-dark" font-size="11">
+      <tspan class="math" font-size="12">u</tspan><tspan font-size="8" dy="2.5">j</tspan><tspan dy="-2.5"> (</tspan><tspan class="math" font-size="11.2">j</tspan> = 1…<tspan class="math" font-size="11.2">K</tspan>)
+    </text>
+    <text x="322" y="307" text-anchor="middle" class="sans body-sub" font-size="10.5">
+      <tspan class="math" font-size="11.2" fill="#556270">E</tspan>(<tspan class="math" font-size="11.2" fill="#556270">a</tspan><tspan font-size="7.5" dy="2.2">t</tspan><tspan dy="-2.2">) + </tspan><tspan class="math" font-size="11.2" fill="#556270">c</tspan><tspan font-size="7.5" dy="2.2">t</tspan><tspan dy="-2.2"> + </tspan><tspan class="math" font-size="11.2" fill="#556270">P</tspan><tspan font-size="7.5" dy="2.2">j</tspan><tspan dy="-2.2"></tspan>
+    </text>
+
+    <!-- M3: 2-Layer Causal Transformer -->
+    <rect x="418" y="136" width="182" height="152" rx="9" fill="#FFFFFF" stroke="#1F828E" stroke-width="1.6"/>
+    <rect x="428" y="145" width="162" height="22" rx="5.5" fill="#1F828E"/>
+    <text x="509" y="159.5" text-anchor="middle" class="sans pill-w">Causal Transformer (2L)</text>
+
+    <!-- Sequence concat pills inside Transformer -->
+    <rect x="430" y="180" width="75" height="26" rx="5.5" fill="#2E6B9E"/>
+    <text x="467.5" y="196.5" text-anchor="middle" class="sans pill-w">
+      <tspan class="math-b" font-size="12">C</tspan><tspan font-size="8" font-weight="600" dy="2.5">t</tspan><tspan dy="-2.5" font-weight="500"> (</tspan><tspan class="math" font-weight="400" font-size="11.5">w</tspan><tspan font-weight="500">)</tspan>
+    </text>
+
+    <rect x="513" y="180" width="75" height="26" rx="5.5" fill="#B37921"/>
+    <text x="550.5" y="196.5" text-anchor="middle" class="sans pill-w">
+      <tspan class="math" font-weight="400" font-size="12.2">u</tspan><tspan font-size="8" font-weight="600" dy="2.5">1</tspan><tspan dy="-2.5" font-weight="500"> … </tspan><tspan class="math" font-weight="400" font-size="12.2">u</tspan><tspan font-size="8" font-weight="600" dy="2.5">K</tspan><tspan dy="-2.5"></tspan>
+    </text>
+
+    <text x="509" y="230.5" text-anchor="middle" class="sans" font-size="10.8" fill="#2E3740">
+      Causal: <tspan class="math" font-size="11.8">u</tspan><tspan font-size="8" dy="2.5">j</tspan><tspan dy="-2.5"> → [</tspan><tspan class="math-b" font-size="11.5">C</tspan><tspan font-size="8" dy="2.5">t</tspan><tspan dy="-2.5">, </tspan><tspan class="math" font-size="11.8">u</tspan><tspan font-size="8" dy="2.5">1:j</tspan><tspan dy="-2.5">]</tspan>
+    </text>
+    <text x="509" y="252.5" text-anchor="middle" class="sans" font-size="10.2" font-weight="700" fill="#1F828E">Parallel · 1 Forward Pass</text>
+    <text x="509" y="271.5" text-anchor="middle" class="sans body-sub">
+      <tspan class="math" font-size="11" fill="#6E7B88">d</tspan><tspan font-size="7.5" dy="2.2">lad</tspan><tspan dy="-2.2"> = 512 · 8 heads</tspan>
+    </text>
+
+    <!-- M4: Out Proj -->
+    <rect x="624" y="180" width="82" height="64" rx="8" fill="#FFFFFF" stroke="#1F828E" stroke-width="1.3"/>
+    <rect x="631" y="187" width="68" height="19" rx="5" fill="#1F828E"/>
+    <text x="665" y="200" text-anchor="middle" class="sans pill-sm">Out Proj</text>
+    <text x="665" y="226" text-anchor="middle" class="sans body-dark" font-size="10.5">
+      <tspan class="math" font-size="11.2">d</tspan><tspan font-size="7.5" dy="2.5">lad</tspan><tspan dy="-2.5"> → </tspan><tspan class="math" font-size="11.2">d</tspan><tspan font-size="7.5" dy="2.5">tgt</tspan><tspan dy="-2.5"></tspan>
+    </text>
+
+    <!-- Residual Add Circle (+) -->
+    <circle cx="742" cy="212" r="16" fill="#FFFFFF" stroke="#2E6B9E" stroke-width="1.7"/>
+    <text x="742" y="218" text-anchor="middle" class="sans" font-size="18" font-weight="700" fill="#2E6B9E">+</text>
+
+    <!-- O1: Frozen W_out over V_draft -->
+    <rect x="814" y="170" width="96" height="84" rx="8" fill="#FFFFFF" stroke="#6A7C8E" stroke-width="1.4" stroke-dasharray="4 2.5"/>
+    <rect x="822" y="178" width="80" height="20" rx="5" fill="#6A7C8E"/>
+    <text x="862" y="191.2" text-anchor="middle" class="sans pill-sm">
+      Frozen <tspan class="math" font-weight="400" font-size="11">W</tspan><tspan font-size="7.5" font-weight="600" dy="2.5">out</tspan><tspan dy="-2.5"></tspan>
+    </text>
+    <text x="862" y="217.5" text-anchor="middle" class="sans body-dark" font-size="10.8">
+      <tspan class="math" font-size="11.5">V</tspan><tspan font-size="7.6" dy="2.5">draft</tspan><tspan dy="-2.5"> ⊂ </tspan><tspan class="math" font-size="11.5">V</tspan><tspan font-size="7.6" dy="2.5">tgt</tspan><tspan dy="-2.5"></tspan>
+    </text>
+    <text x="862" y="239" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#3E8E4B">
+      argmax <tspan class="math" font-weight="400" font-size="11.8">q</tspan><tspan font-size="7.8" font-weight="600" dy="2.5">φ,j</tspan><tspan dy="-2.5"></tspan>
+    </text>
+
+    <!-- Output Draft Token Pills (Dashed Teal Halo matching reference's "pending shallow draft") -->
+    <!-- z_1 -->
+    <rect x="943.8" y="132.8" width="60.4" height="26.4" rx="7.3" fill="none" stroke="#1F828E" stroke-width="1.2" stroke-dasharray="3 2.2"/>
+    <rect x="946" y="135" width="56" height="22" rx="5.5" fill="#1F828E"/>
+    <text x="974" y="149.5" text-anchor="middle" class="sans pill-w">
+      <tspan class="math" font-weight="400" font-size="12.8">z</tspan><tspan font-size="8.5" font-weight="600" dy="2.5">1</tspan><tspan dy="-2.5"></tspan>
+    </text>
+    <text x="1012" y="150" class="sans" font-size="10.8" fill="#556270">
+      <tspan class="math" font-size="11.8">t</tspan> + 1
+    </text>
+
+    <!-- z_2 -->
+    <rect x="943.8" y="198.8" width="60.4" height="26.4" rx="7.3" fill="none" stroke="#1F828E" stroke-width="1.2" stroke-dasharray="3 2.2"/>
+    <rect x="946" y="201" width="56" height="22" rx="5.5" fill="#1F828E"/>
+    <text x="974" y="215.5" text-anchor="middle" class="sans pill-w">
+      <tspan class="math" font-weight="400" font-size="12.8">z</tspan><tspan font-size="8.5" font-weight="600" dy="2.5">2</tspan><tspan dy="-2.5"></tspan>
+    </text>
+    <text x="1012" y="216" class="sans" font-size="10.8" fill="#556270">
+      <tspan class="math" font-size="11.8">t</tspan> + 2
+    </text>
+
+    <!-- vertical dots -->
+    <text x="974" y="248" text-anchor="middle" class="sans" font-size="14" font-weight="700" fill="#556270">⋮</text>
+
+    <!-- z_K -->
+    <rect x="943.8" y="262.8" width="60.4" height="26.4" rx="7.3" fill="none" stroke="#1F828E" stroke-width="1.2" stroke-dasharray="3 2.2"/>
+    <rect x="946" y="265" width="56" height="22" rx="5.5" fill="#1F828E"/>
+    <text x="974" y="279.5" text-anchor="middle" class="sans pill-w">
+      <tspan class="math" font-weight="400" font-size="12.8">z</tspan><tspan font-size="8.5" font-weight="600" dy="2.5">K</tspan><tspan dy="-2.5"></tspan>
+    </text>
+    <text x="1012" y="280" class="sans" font-size="10.8" fill="#556270">
+      <tspan class="math" font-size="11.8">t</tspan> + <tspan class="math" font-size="11.5">K</tspan>
+    </text>
+
+    <text x="984" y="317" text-anchor="middle" class="sans micro" fill="#1F828E">
+      attached under <tspan class="math" font-weight="400" font-size="11.2">a</tspan><tspan font-size="7.5" dy="2.2">t</tspan><tspan dy="-2.2"></tspan>
+    </text>
+  </g>
+
+  <!-- ==================== MINIMAL NOTATIONS BAR (INPUTS & OUTPUTS ONLY) ==================== -->
+  <g id="layer-notations">
+    <rect x="24" y="354" width="1032" height="44" rx="10" fill="#FFFFFF" stroke="#2A2A2A" stroke-width="1.15"/>
+    <text x="74" y="380.5" text-anchor="middle" class="sans not-title">Notations</text>
+    <line x1="122" y1="364" x2="122" y2="388" stroke="#E3E8EE" stroke-width="1.2"/>
+
+    <!-- Input 1 -->
+    <rect x="140" y="366" width="48" height="20" rx="5" fill="#2E6B9E"/>
+    <text x="164" y="379.8" text-anchor="middle" class="sans pill-sm">
+      <tspan class="math-b" font-size="11.2">H</tspan><tspan font-size="7.5" font-weight="600" dy="2.2">t</tspan><tspan font-size="7" font-weight="600" dy="-5.5">(r)</tspan><tspan dy="3.3"></tspan>
+    </text>
+    <text x="196" y="380" class="sans not-txt"><tspan font-weight="700">Input:</tspan> early-loop states</text>
+
+    <!-- Input 2 -->
+    <rect x="355.8" y="363.8" width="44.4" height="24.4" rx="7" fill="none" stroke="#9E6612" stroke-width="1.4"/>
+    <rect x="358" y="366" width="40" height="20" rx="5" fill="#B37921"/>
+    <text x="378" y="379.5" text-anchor="middle" class="sans pill-sm">
+      <tspan class="math" font-weight="400" font-size="11.8">a</tspan><tspan font-size="7.8" font-weight="600" dy="2.2">t</tspan><tspan dy="-2.2"></tspan>
+    </text>
+    <text x="408" y="380" class="sans not-txt">
+      <tspan font-weight="700">Input:</tspan> native anchor <tspan class="math" font-size="11.5">E</tspan>(<tspan class="math" font-size="11.5">a</tspan><tspan font-size="8" dy="2.2">t</tspan><tspan dy="-2.2">)</tspan>
+    </text>
+
+    <!-- Frozen Target -->
+    <rect x="576" y="366" width="60" height="20" rx="5" fill="#6A7C8E"/>
+    <text x="606" y="379.2" text-anchor="middle" class="sans pill-sm">
+      <tspan class="math" font-weight="400" font-size="11">W</tspan><tspan font-size="7.2" font-weight="600" dy="2.2">out</tspan><tspan dy="-2.2" font-weight="500"> / </tspan><tspan class="math" font-weight="400" font-size="11">E</tspan>
+    </text>
+    <text x="644" y="380" class="sans not-txt">Frozen target</text>
+
+    <!-- Output -->
+    <rect x="741.8" y="363.8" width="60.4" height="24.4" rx="7" fill="none" stroke="#1F828E" stroke-width="1.15" stroke-dasharray="3 2.2"/>
+    <rect x="744" y="366" width="56" height="20" rx="5" fill="#1F828E"/>
+    <text x="772" y="379.5" text-anchor="middle" class="sans pill-sm">
+      <tspan class="math" font-weight="400" font-size="11.5">z</tspan><tspan font-size="7.6" font-weight="600" dy="2.2">1</tspan><tspan dy="-2.2" font-weight="500">…</tspan><tspan class="math" font-weight="400" font-size="11.5">z</tspan><tspan font-size="7.6" font-weight="600" dy="2.2">K</tspan><tspan dy="-2.2"></tspan>
+    </text>
+    <text x="810" y="380" class="sans not-txt">
+      <tspan font-weight="700">Output:</tspan> <tspan class="math" font-size="11.2">K</tspan> draft tokens (<tspan class="math" font-size="11.2">t</tspan>+1…<tspan class="math" font-size="11.2">t</tspan>+<tspan class="math" font-size="11.2">K</tspan>)
+    </text>
+  </g>
+</svg>
