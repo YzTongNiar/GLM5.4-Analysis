@@ -109,18 +109,18 @@
     <line x1="587.0" y1="297.0" x2="655.0" y2="297.0" stroke="#C8D2DC" stroke-width="1.25" stroke-dasharray="3 2.5"/>
     <path d="M 559.0 310.5 L 559.0 354.0 Q 559.0 359.0 564.0 359.0 L 603.0 359.0" fill="none" stroke="#C95B2B" stroke-width="1.35" stroke-dasharray="3.5 2" marker-end="url(#arr-conf)"/>
     <line x1="763.0" y1="359.0" x2="831.0" y2="359.0" stroke="#C8D2DC" stroke-width="1.25" stroke-dasharray="3 2.5"/>
-    <path d="M 735.0 372.5 L 735.0 388.0 Q 735.0 393.0 740.0 393.0 L 779.0 393.0" fill="none" stroke="#7D96AD" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-act)"/>
-    <path d="M 735.0 393.0 L 735.0 415.0 Q 735.0 420.0 740.0 420.0 L 779.0 420.0" fill="none" stroke="#7D96AD" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-act)"/>
-    <path d="M 735.0 420.0 L 735.0 442.0 Q 735.0 447.0 740.0 447.0 L 779.0 447.0" fill="none" stroke="#7D96AD" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-act)"/>
+    <path d="M 735.0 372.5 L 735.0 388.0 Q 735.0 393.0 740.0 393.0 L 779.0 393.0" fill="none" stroke="#2E6B9E" stroke-width="1.35" marker-end="url(#arr-lad)"/>
+    <path d="M 735.0 393.0 L 735.0 415.0 Q 735.0 420.0 740.0 420.0 L 779.0 420.0" fill="none" stroke="#2E6B9E" stroke-width="1.35" marker-end="url(#arr-lad)"/>
+    <path d="M 735.0 420.0 L 735.0 442.0 Q 735.0 447.0 740.0 447.0 L 779.0 447.0" fill="none" stroke="#2E6B9E" stroke-width="1.35" marker-end="url(#arr-lad)"/>
     <line x1="235.0" y1="569.0" x2="303.0" y2="569.0" stroke="#C8D2DC" stroke-width="1.25" stroke-dasharray="3 2.5"/>
     <path d="M 207.0 582.5 L 207.0 596.0 Q 207.0 601.0 212.0 601.0 L 251.0 601.0" fill="none" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-pruned)"/>
     <path d="M 207.0 601.0 L 207.0 623.0 Q 207.0 628.0 212.0 628.0 L 251.0 628.0" fill="none" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-pruned)"/>
     <path d="M 207.0 628.0 L 207.0 650.0 Q 207.0 655.0 212.0 655.0 L 251.0 655.0" fill="none" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-pruned)"/>
     <path d="M 383.0 582.5 L 383.0 686.0 Q 383.0 691.0 388.0 691.0 L 427.0 691.0" fill="none" stroke="#9E6612" stroke-width="1.45" marker-end="url(#arr-acc)"/>
     <line x1="587.0" y1="691.0" x2="655.0" y2="691.0" stroke="#C8D2DC" stroke-width="1.25" stroke-dasharray="3 2.5"/>
-    <path d="M 559.0 704.5 L 559.0 720.0 Q 559.0 725.0 564.0 725.0 L 603.0 725.0" fill="none" stroke="#7D96AD" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-act)"/>
-    <path d="M 559.0 725.0 L 559.0 747.0 Q 559.0 752.0 564.0 752.0 L 603.0 752.0" fill="none" stroke="#7D96AD" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-act)"/>
-    <path d="M 559.0 752.0 L 559.0 774.0 Q 559.0 779.0 564.0 779.0 L 603.0 779.0" fill="none" stroke="#7D96AD" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-act)"/>
+    <path d="M 559.0 704.5 L 559.0 720.0 Q 559.0 725.0 564.0 725.0 L 603.0 725.0" fill="none" stroke="#2E6B9E" stroke-width="1.35" marker-end="url(#arr-lad)"/>
+    <path d="M 559.0 725.0 L 559.0 747.0 Q 559.0 752.0 564.0 752.0 L 603.0 752.0" fill="none" stroke="#2E6B9E" stroke-width="1.35" marker-end="url(#arr-lad)"/>
+    <path d="M 559.0 752.0 L 559.0 774.0 Q 559.0 779.0 564.0 779.0 L 603.0 779.0" fill="none" stroke="#2E6B9E" stroke-width="1.35" marker-end="url(#arr-lad)"/>
   </g>
   <g id="layer-pills">
     <rect x="77.0" y="134.0" width="48.0" height="22.0" rx="5.5" fill="#6A7C8E"/>
@@ -190,18 +190,21 @@
     <rect x="884.6" y="345.6" width="52.8" height="26.8" rx="7.5" fill="none" stroke="#9E6612" stroke-width="1.5"/>
     <rect x="887.0" y="348.0" width="48.0" height="22.0" rx="5.5" fill="#B37921"/>
     <text x="911.0" y="362.6" text-anchor="middle" class="mono tok-w">city</text>
-    <rect x="781.0" y="382.0" width="48.0" height="22.0" rx="5.5" fill="#BCC7D1"/>
-    <rect x="834.0" y="382.0" width="48.0" height="22.0" rx="5.5" fill="#9BB9D3"/>
-    <rect x="887.0" y="382.0" width="48.0" height="22.0" rx="5.5" fill="#90C0C7"/>
-    <text x="911.0" y="396.6" text-anchor="middle" class="mono tok-act">in</text>
-    <rect x="781.0" y="409.0" width="48.0" height="22.0" rx="5.5" fill="#BCC7D1"/>
-    <rect x="834.0" y="409.0" width="48.0" height="22.0" rx="5.5" fill="#9BB9D3"/>
-    <rect x="887.0" y="409.0" width="48.0" height="22.0" rx="5.5" fill="#90C0C7"/>
-    <text x="911.0" y="423.6" text-anchor="middle" class="mono tok-act">EU</text>
-    <rect x="781.0" y="436.0" width="48.0" height="22.0" rx="5.5" fill="#BCC7D1"/>
-    <rect x="834.0" y="436.0" width="48.0" height="22.0" rx="5.5" fill="#9BB9D3"/>
-    <rect x="887.0" y="436.0" width="48.0" height="22.0" rx="5.5" fill="#90C0C7"/>
-    <text x="911.0" y="450.6" text-anchor="middle" class="mono tok-act">.</text>
+    <rect x="781.0" y="382.0" width="48.0" height="22.0" rx="5.5" fill="#6A7C8E"/>
+    <rect x="834.0" y="382.0" width="48.0" height="22.0" rx="5.5" fill="#2E6B9E"/>
+    <rect x="884.8" y="379.8" width="52.4" height="26.4" rx="7.3" fill="none" stroke="#1F828E" stroke-width="1.15" stroke-dasharray="3 2.2"/>
+    <rect x="887.0" y="382.0" width="48.0" height="22.0" rx="5.5" fill="#1F828E"/>
+    <text x="911.0" y="396.6" text-anchor="middle" class="mono tok-w">in</text>
+    <rect x="781.0" y="409.0" width="48.0" height="22.0" rx="5.5" fill="#6A7C8E"/>
+    <rect x="834.0" y="409.0" width="48.0" height="22.0" rx="5.5" fill="#2E6B9E"/>
+    <rect x="884.8" y="406.8" width="52.4" height="26.4" rx="7.3" fill="none" stroke="#1F828E" stroke-width="1.15" stroke-dasharray="3 2.2"/>
+    <rect x="887.0" y="409.0" width="48.0" height="22.0" rx="5.5" fill="#1F828E"/>
+    <text x="911.0" y="423.6" text-anchor="middle" class="mono tok-w">EU</text>
+    <rect x="781.0" y="436.0" width="48.0" height="22.0" rx="5.5" fill="#6A7C8E"/>
+    <rect x="834.0" y="436.0" width="48.0" height="22.0" rx="5.5" fill="#2E6B9E"/>
+    <rect x="884.8" y="433.8" width="52.4" height="26.4" rx="7.3" fill="none" stroke="#1F828E" stroke-width="1.15" stroke-dasharray="3 2.2"/>
+    <rect x="887.0" y="436.0" width="48.0" height="22.0" rx="5.5" fill="#1F828E"/>
+    <text x="911.0" y="450.6" text-anchor="middle" class="mono tok-w">.</text>
     <rect x="77.0" y="558.0" width="48.0" height="22.0" rx="5.5" fill="#6A7C8E"/>
     <rect x="130.0" y="558.0" width="48.0" height="22.0" rx="5.5" fill="#2E6B9E"/>
     <rect x="180.8" y="555.8" width="52.4" height="26.4" rx="7.3" fill="none" stroke="#1F828E" stroke-width="1.15" stroke-dasharray="3 2.2"/>
@@ -232,18 +235,21 @@
     <rect x="708.6" y="677.6" width="52.8" height="26.8" rx="7.5" fill="none" stroke="#9E6612" stroke-width="1.5"/>
     <rect x="711.0" y="680.0" width="48.0" height="22.0" rx="5.5" fill="#B37921"/>
     <text x="735.0" y="694.6" text-anchor="middle" class="mono tok-w">and</text>
-    <rect x="605.0" y="714.0" width="48.0" height="22.0" rx="5.5" fill="#BCC7D1"/>
-    <rect x="658.0" y="714.0" width="48.0" height="22.0" rx="5.5" fill="#9BB9D3"/>
-    <rect x="711.0" y="714.0" width="48.0" height="22.0" rx="5.5" fill="#90C0C7"/>
-    <text x="735.0" y="728.6" text-anchor="middle" class="mono tok-act">it</text>
-    <rect x="605.0" y="741.0" width="48.0" height="22.0" rx="5.5" fill="#BCC7D1"/>
-    <rect x="658.0" y="741.0" width="48.0" height="22.0" rx="5.5" fill="#9BB9D3"/>
-    <rect x="711.0" y="741.0" width="48.0" height="22.0" rx="5.5" fill="#90C0C7"/>
-    <text x="735.0" y="755.6" text-anchor="middle" class="mono tok-act">is</text>
-    <rect x="605.0" y="768.0" width="48.0" height="22.0" rx="5.5" fill="#BCC7D1"/>
-    <rect x="658.0" y="768.0" width="48.0" height="22.0" rx="5.5" fill="#9BB9D3"/>
-    <rect x="711.0" y="768.0" width="48.0" height="22.0" rx="5.5" fill="#90C0C7"/>
-    <text x="735.0" y="782.6" text-anchor="middle" class="mono tok-act">also</text>
+    <rect x="605.0" y="714.0" width="48.0" height="22.0" rx="5.5" fill="#6A7C8E"/>
+    <rect x="658.0" y="714.0" width="48.0" height="22.0" rx="5.5" fill="#2E6B9E"/>
+    <rect x="708.8" y="711.8" width="52.4" height="26.4" rx="7.3" fill="none" stroke="#1F828E" stroke-width="1.15" stroke-dasharray="3 2.2"/>
+    <rect x="711.0" y="714.0" width="48.0" height="22.0" rx="5.5" fill="#1F828E"/>
+    <text x="735.0" y="728.6" text-anchor="middle" class="mono tok-w">it</text>
+    <rect x="605.0" y="741.0" width="48.0" height="22.0" rx="5.5" fill="#6A7C8E"/>
+    <rect x="658.0" y="741.0" width="48.0" height="22.0" rx="5.5" fill="#2E6B9E"/>
+    <rect x="708.8" y="738.8" width="52.4" height="26.4" rx="7.3" fill="none" stroke="#1F828E" stroke-width="1.15" stroke-dasharray="3 2.2"/>
+    <rect x="711.0" y="741.0" width="48.0" height="22.0" rx="5.5" fill="#1F828E"/>
+    <text x="735.0" y="755.6" text-anchor="middle" class="mono tok-w">is</text>
+    <rect x="605.0" y="768.0" width="48.0" height="22.0" rx="5.5" fill="#6A7C8E"/>
+    <rect x="658.0" y="768.0" width="48.0" height="22.0" rx="5.5" fill="#2E6B9E"/>
+    <rect x="708.8" y="765.8" width="52.4" height="26.4" rx="7.3" fill="none" stroke="#1F828E" stroke-width="1.15" stroke-dasharray="3 2.2"/>
+    <rect x="711.0" y="768.0" width="48.0" height="22.0" rx="5.5" fill="#1F828E"/>
+    <text x="735.0" y="782.6" text-anchor="middle" class="mono tok-w">also</text>
   </g>
   <g id="layer-overlays">
     <text x="24" y="92" class="sans panel-title">(a) LoopAhead: Full-Block Commit &amp; LAD Conflict Fallback (S → F → S)</text>
@@ -256,9 +262,9 @@
     <text x="54.0" y="301.5" text-anchor="end" class="math row-lbl">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">11</tspan><tspan dy="-3"></tspan></text>
     <text x="54.0" y="329.5" text-anchor="end" class="math row-lbl-muted">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">12</tspan><tspan dy="-3"></tspan></text>
     <text x="54.0" y="363.5" text-anchor="end" class="math row-lbl">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">12</tspan><tspan dy="-3">′</tspan></text>
-    <text x="54.0" y="397.5" text-anchor="end" class="math row-lbl-muted">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">13</tspan><tspan dy="-3"></tspan></text>
-    <text x="54.0" y="424.5" text-anchor="end" class="math row-lbl-muted">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">14</tspan><tspan dy="-3"></tspan></text>
-    <text x="54.0" y="451.5" text-anchor="end" class="math row-lbl-muted">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">15</tspan><tspan dy="-3"></tspan></text>
+    <text x="54.0" y="397.5" text-anchor="end" class="math row-lbl">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">13</tspan><tspan dy="-3"></tspan></text>
+    <text x="54.0" y="424.5" text-anchor="end" class="math row-lbl">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">14</tspan><tspan dy="-3"></tspan></text>
+    <text x="54.0" y="451.5" text-anchor="end" class="math row-lbl">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">15</tspan><tspan dy="-3"></tspan></text>
     <path d="M 416.0 145.5 L 420.0 149.5 L 427.5 140.0" fill="none" stroke="#2D9B45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="199.0" y="210.5" text-anchor="end" class="sans micro" fill="#2E6B9E">LAD (+3)</text>
     <path d="M 592.0 179.5 L 596.0 183.5 L 603.5 174.0" fill="none" stroke="#2D9B45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -272,10 +278,10 @@
     <text x="604.0" y="337.5" class="sans micro" fill="#8B7A86">LAD &#x27;the&#x27; ≠ &#x27;a&#x27;</text>
     <text x="551.0" y="362.5" text-anchor="end" class="sans micro" fill="#C95B2B">conflict fallback (no stall)</text>
     <path d="M 944.0 359.5 L 948.0 363.5 L 955.5 354.0" fill="none" stroke="#2D9B45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="727.0" y="423.5" text-anchor="end" class="sans micro" fill="#7D96AD">LAD (+3)</text>
-    <text x="943.0" y="396.0" class="sans" font-size="13" font-weight="700" fill="#8592A0">...</text>
-    <text x="943.0" y="423.0" class="sans" font-size="13" font-weight="700" fill="#8592A0">...</text>
-    <text x="943.0" y="450.0" class="sans" font-size="13" font-weight="700" fill="#8592A0">...</text>
+    <text x="727.0" y="423.5" text-anchor="end" class="sans micro" fill="#2E6B9E">LAD (+3)</text>
+    <text x="944.0" y="396.0" class="sans" font-size="13" font-weight="700" fill="#556270">...</text>
+    <text x="944.0" y="423.0" class="sans" font-size="13" font-weight="700" fill="#556270">...</text>
+    <text x="944.0" y="450.0" class="sans" font-size="13" font-weight="700" fill="#556270">...</text>
     <text x="24" y="516" class="sans panel-title">(b) Native Anchor Rejected → Full-Block Prune &amp; Stall (B → S)</text>
     <text x="770" y="516" text-anchor="end" class="sans summary">2 tokens in 4 steps</text>
     <text x="54.0" y="573.5" text-anchor="end" class="math row-lbl">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">6</tspan><tspan dy="-3"></tspan></text>
@@ -283,9 +289,9 @@
     <text x="54.0" y="632.5" text-anchor="end" class="math row-lbl-muted">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">8</tspan><tspan dy="-3"></tspan></text>
     <text x="54.0" y="659.5" text-anchor="end" class="math row-lbl-muted">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">9</tspan><tspan dy="-3"></tspan></text>
     <text x="54.0" y="695.5" text-anchor="end" class="math row-lbl">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">7</tspan><tspan dy="-3"></tspan></text>
-    <text x="54.0" y="729.5" text-anchor="end" class="math row-lbl-muted">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">8</tspan><tspan dy="-3"></tspan></text>
-    <text x="54.0" y="756.5" text-anchor="end" class="math row-lbl-muted">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">9</tspan><tspan dy="-3"></tspan></text>
-    <text x="54.0" y="783.5" text-anchor="end" class="math row-lbl-muted">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">10</tspan><tspan dy="-3"></tspan></text>
+    <text x="54.0" y="729.5" text-anchor="end" class="math row-lbl">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">8</tspan><tspan dy="-3"></tspan></text>
+    <text x="54.0" y="756.5" text-anchor="end" class="math row-lbl">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">9</tspan><tspan dy="-3"></tspan></text>
+    <text x="54.0" y="783.5" text-anchor="end" class="math row-lbl">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">10</tspan><tspan dy="-3"></tspan></text>
     <path d="M 416.0 564.5 L 425.0 573.5 M 425.0 564.5 L 416.0 573.5" fill="none" stroke="#D64545" stroke-width="2.1" stroke-linecap="round"/>
     <text x="199.0" y="631.5" text-anchor="end" class="sans micro" fill="#8B7A86">LAD (+3)</text>
     <path d="M 413.0 589.0 C 419.0 589.0 418.0 626.0 423.0 628.0 C 418.0 630.0 419.0 667.0 413.0 667.0" fill="none" stroke="#9C8B97" stroke-width="1.15"/>
@@ -293,10 +299,10 @@
     <text x="428.0" y="640.5" class="sans micro" fill="#8B7A86">anchor miss</text>
     <text x="506.0" y="716.0" text-anchor="middle" class="sans micro" fill="#D64545">stall (0 tok)</text>
     <path d="M 768.0 691.5 L 772.0 695.5 L 779.5 686.0" fill="none" stroke="#2D9B45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="551.0" y="755.5" text-anchor="end" class="sans micro" fill="#7D96AD">LAD (+3)</text>
-    <text x="767.0" y="728.0" class="sans" font-size="13" font-weight="700" fill="#8592A0">...</text>
-    <text x="767.0" y="755.0" class="sans" font-size="13" font-weight="700" fill="#8592A0">...</text>
-    <text x="767.0" y="782.0" class="sans" font-size="13" font-weight="700" fill="#8592A0">...</text>
+    <text x="551.0" y="755.5" text-anchor="end" class="sans micro" fill="#2E6B9E">LAD (+3)</text>
+    <text x="768.0" y="728.0" class="sans" font-size="13" font-weight="700" fill="#556270">...</text>
+    <text x="768.0" y="755.0" class="sans" font-size="13" font-weight="700" fill="#556270">...</text>
+    <text x="768.0" y="782.0" class="sans" font-size="13" font-weight="700" fill="#556270">...</text>
     <rect x="792.0" y="524.0" width="264.0" height="262.0" rx="12" fill="#FFFFFF" stroke="#2A2A2A" stroke-width="1.2"/>
     <text x="924.0" y="545.0" text-anchor="middle" class="sans not-title">Notations</text>
     <rect x="815.0" y="554.0" width="68" height="19" rx="5" fill="#6A7C8E"/>
@@ -320,10 +326,10 @@
     <text x="831.0" y="669.1" text-anchor="middle" class="mono tok-pruned">the</text>
     <line x1="857.0" y1="665.5" x2="880.0" y2="665.5" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-pruned)"/>
     <text x="888.0" y="669.0" class="sans not-txt">pruned branch</text>
-    <rect x="808.0" y="682.0" width="46.0" height="19.0" rx="5.5" fill="#90C0C7"/>
-    <text x="831.0" y="695.1" text-anchor="middle" class="mono tok-act">is</text>
-    <line x1="857.0" y1="691.5" x2="880.0" y2="691.5" stroke="#7D96AD" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-act)"/>
-    <text x="888.0" y="695.0" class="sans not-txt">active branch</text>
+    <rect x="805.8" y="679.8" width="50.4" height="23.4" rx="7.3" fill="none" stroke="#1F828E" stroke-width="1.15" stroke-dasharray="3 2.2"/>
+    <rect x="808.0" y="682.0" width="46.0" height="19.0" rx="5.5" fill="#1F828E"/>
+    <text x="831.0" y="695.1" text-anchor="middle" class="mono tok-w">is</text>
+    <text x="864.0" y="695.0" class="sans not-txt">pending shallow draft</text>
     <line x1="810.0" y1="714.0" x2="852.0" y2="714.0" stroke="#2E6B9E" stroke-width="1.4" marker-end="url(#arr-lad)"/>
     <text x="860.0" y="717.5" class="sans not-txt"><tspan font-weight="700">LAD (+3): </tspan>lookahead block</text>
     <line x1="810.0" y1="736.0" x2="852.0" y2="736.0" stroke="#C95B2B" stroke-width="1.4" stroke-dasharray="3.5 2" marker-end="url(#arr-conf)"/>

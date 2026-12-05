@@ -276,10 +276,10 @@
     <text x="897.0" y="379.1" text-anchor="middle" class="mono tok-pruned">the</text>
     <line x1="923.0" y1="375.5" x2="946.0" y2="375.5" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-pruned)"/>
     <text x="954.0" y="379.0" class="sans not-txt">pruned branch</text>
-    <rect x="874.0" y="392.0" width="46.0" height="19.0" rx="5.5" fill="#90C0C7"/>
-    <text x="897.0" y="405.1" text-anchor="middle" class="mono tok-act">is</text>
-    <line x1="923.0" y1="401.5" x2="946.0" y2="401.5" stroke="#7D96AD" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-act)"/>
-    <text x="954.0" y="405.0" class="sans not-txt">active branch</text>
+    <rect x="871.8" y="389.8" width="50.4" height="23.4" rx="7.3" fill="none" stroke="#1F828E" stroke-width="1.15" stroke-dasharray="3 2.2"/>
+    <rect x="874.0" y="392.0" width="46.0" height="19.0" rx="5.5" fill="#1F828E"/>
+    <text x="897.0" y="405.1" text-anchor="middle" class="mono tok-w">is</text>
+    <text x="930.0" y="405.0" class="sans not-txt">pending shallow draft</text>
     <line x1="876.0" y1="424.0" x2="918.0" y2="424.0" stroke="#2E6B9E" stroke-width="1.4" marker-end="url(#arr-suf)"/>
     <text x="926.0" y="427.5" class="sans not-txt"><tspan font-weight="700">Suffix (+K): </tspan>suffix tree (δ = 0)</text>
     <path d="M 878.0 447.5 L 882.0 451.5 L 889.5 442.0" fill="none" stroke="#2D9B45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
