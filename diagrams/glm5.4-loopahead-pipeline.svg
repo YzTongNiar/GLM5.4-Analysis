@@ -14,6 +14,7 @@
       .tok-sm { font-size: 9.2px; font-weight: 700; fill: #FFFFFF; }
       .tok-pruned { font-size: 10px; font-weight: 500; fill: #8B7A86; }
       .tok-act { font-size: 10px; font-weight: 700; fill: #263D52; }
+      .tok-suf-act { font-size: 10px; font-weight: 700; fill: #372859; }
       .micro { font-size: 9.5px; font-weight: 600; }
       .pruned-tag { font-size: 10.5px; font-weight: 700; fill: #8B7A86; }
       .not-title { font-size: 13px; font-weight: 700; fill: #1E242B; }
@@ -29,11 +30,14 @@
     <marker id="arr-act" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
       <path d="M 1 2 L 8 5 L 1 8 z" fill="#7D96AD"/>
     </marker>
-    <marker id="arr-lad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-      <path d="M 1 1.8 L 8.2 5 L 1 8.2 z" fill="#2E6B9E"/>
+    <marker id="arr-lad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M 1 1.6 L 8.3 5 L 1 8.4 z" fill="#2E6B9E"/>
     </marker>
-    <marker id="arr-suf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-      <path d="M 1 1.8 L 8.2 5 L 1 8.2 z" fill="#1F828E"/>
+    <marker id="arr-suf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M 1 1.6 L 8.3 5 L 1 8.4 z" fill="#2E6B9E"/>
+    </marker>
+    <marker id="arr-suf-act" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 1 1.8 L 8.2 5 L 1 8.2 z" fill="#2E6B9E"/>
     </marker>
     <marker id="arr-conf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
       <path d="M 1 1.8 L 8.2 5 L 1 8.2 z" fill="#C95B2B"/>
@@ -42,7 +46,7 @@
   <rect x="0" y="0" width="1080" height="825" fill="#FFFFFF"/>
   <g id="layer-grid">
     <rect x="24" y="14" width="1032" height="52" rx="8" fill="#FCF9F2" stroke="#2A2A2A" stroke-width="1.15"/>
-    <text x="540.0" y="35" text-anchor="middle" class="sans" font-size="12.5" fill="#1E242B"><tspan font-weight="700">Prompt </tspan><tspan class="math">x</tspan><tspan font-size="9" dy="3">1:5</tspan><tspan dy="-3">: </tspan><tspan class="mono" font-size="12">The Capital of France is</tspan><tspan class="sans" font-size="11" fill="#6E7B88">   ·   GLM-5.4: d₁ = 1, R = 2, LAD K = 2 (block = 3 tok)</tspan></text>
+    <text x="540.0" y="35" text-anchor="middle" class="sans" font-size="12.5" fill="#1E242B"><tspan font-weight="700">Prompt </tspan><tspan class="math">x</tspan><tspan font-size="9" dy="3">1:5</tspan><tspan dy="-3">: </tspan><tspan class="mono" font-size="12">The Capital of France is</tspan><tspan class="sans" font-size="11" fill="#6E7B88">   ·   GLM-5.4: d₁ = 1, R = 2, LAD (+3)</tspan></text>
     <text x="540.0" y="55" text-anchor="middle" class="sans" font-size="12.5" fill="#1E242B"><tspan font-weight="700">Ground Truth Generation </tspan><tspan class="math">x</tspan><tspan font-size="9" dy="3">6:12</tspan><tspan dy="-3">: </tspan><tspan class="mono" font-size="12">Paris and it is also a city</tspan></text>
     <rect x="66.0" y="128.0" width="176.0" height="344.0" fill="#F2F5F8"/>
     <text x="154.0" y="113.0" text-anchor="middle" class="sans step-num">Step 1 (B)</text>
@@ -92,22 +96,22 @@
   </g>
   <g id="layer-arrows">
     <line x1="235.0" y1="145.0" x2="303.0" y2="145.0" stroke="#C8D2DC" stroke-width="1.25" stroke-dasharray="3 2.5"/>
-    <path d="M 207.0 158.5 L 207.0 174.0 Q 207.0 179.0 212.0 179.0 L 251.0 179.0" fill="none" stroke="#9E6612" stroke-width="1.45" marker-end="url(#arr-acc)"/>
-    <path d="M 199.0 158.5 L 199.0 202.0 Q 199.0 207.0 204.0 207.0 L 251.0 207.0" fill="none" stroke="#2E6B9E" stroke-width="1.2" marker-end="url(#arr-lad)"/>
-    <path d="M 199.0 207.0 L 199.0 230.0 Q 199.0 235.0 204.0 235.0 L 251.0 235.0" fill="none" stroke="#2E6B9E" stroke-width="1.2" marker-end="url(#arr-lad)"/>
+    <path d="M 207.0 158.5 L 207.0 174.0 Q 207.0 179.0 212.0 179.0 L 251.0 179.0" fill="none" stroke="#2E6B9E" stroke-width="1.35" marker-end="url(#arr-lad)"/>
+    <path d="M 207.0 179.0 L 207.0 202.0 Q 207.0 207.0 212.0 207.0 L 251.0 207.0" fill="none" stroke="#2E6B9E" stroke-width="1.35" marker-end="url(#arr-lad)"/>
+    <path d="M 207.0 207.0 L 207.0 230.0 Q 207.0 235.0 212.0 235.0 L 251.0 235.0" fill="none" stroke="#2E6B9E" stroke-width="1.35" marker-end="url(#arr-lad)"/>
     <line x1="411.0" y1="179.0" x2="479.0" y2="179.0" stroke="#C8D2DC" stroke-width="1.25" stroke-dasharray="3 2.5"/>
     <line x1="411.0" y1="207.0" x2="479.0" y2="207.0" stroke="#C8D2DC" stroke-width="1.25" stroke-dasharray="3 2.5"/>
     <line x1="411.0" y1="235.0" x2="479.0" y2="235.0" stroke="#C8D2DC" stroke-width="1.25" stroke-dasharray="3 2.5"/>
-    <path d="M 383.0 248.5 L 383.0 264.0 Q 383.0 269.0 388.0 269.0 L 427.0 269.0" fill="none" stroke="#9E6612" stroke-width="1.45" marker-end="url(#arr-acc)"/>
-    <path d="M 375.0 248.5 L 375.0 292.0 Q 375.0 297.0 380.0 297.0 L 427.0 297.0" fill="none" stroke="#2E6B9E" stroke-width="1.2" marker-end="url(#arr-lad)"/>
-    <path d="M 375.0 297.0 L 375.0 320.0 Q 375.0 325.0 380.0 325.0 L 427.0 325.0" fill="none" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-pruned)"/>
+    <path d="M 383.0 248.5 L 383.0 264.0 Q 383.0 269.0 388.0 269.0 L 427.0 269.0" fill="none" stroke="#2E6B9E" stroke-width="1.35" marker-end="url(#arr-lad)"/>
+    <path d="M 383.0 269.0 L 383.0 292.0 Q 383.0 297.0 388.0 297.0 L 427.0 297.0" fill="none" stroke="#2E6B9E" stroke-width="1.35" marker-end="url(#arr-lad)"/>
+    <path d="M 383.0 297.0 L 383.0 320.0 Q 383.0 325.0 388.0 325.0 L 427.0 325.0" fill="none" stroke="#2E6B9E" stroke-width="1.35" marker-end="url(#arr-lad)"/>
     <line x1="587.0" y1="269.0" x2="655.0" y2="269.0" stroke="#C8D2DC" stroke-width="1.25" stroke-dasharray="3 2.5"/>
     <line x1="587.0" y1="297.0" x2="655.0" y2="297.0" stroke="#C8D2DC" stroke-width="1.25" stroke-dasharray="3 2.5"/>
     <path d="M 559.0 310.5 L 559.0 354.0 Q 559.0 359.0 564.0 359.0 L 603.0 359.0" fill="none" stroke="#C95B2B" stroke-width="1.35" stroke-dasharray="3.5 2" marker-end="url(#arr-conf)"/>
     <line x1="763.0" y1="359.0" x2="831.0" y2="359.0" stroke="#C8D2DC" stroke-width="1.25" stroke-dasharray="3 2.5"/>
     <path d="M 735.0 372.5 L 735.0 388.0 Q 735.0 393.0 740.0 393.0 L 779.0 393.0" fill="none" stroke="#7D96AD" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-act)"/>
-    <path d="M 727.0 372.5 L 727.0 415.0 Q 727.0 420.0 732.0 420.0 L 779.0 420.0" fill="none" stroke="#7D96AD" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-act)"/>
-    <path d="M 727.0 420.0 L 727.0 442.0 Q 727.0 447.0 732.0 447.0 L 779.0 447.0" fill="none" stroke="#7D96AD" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-act)"/>
+    <path d="M 735.0 393.0 L 735.0 415.0 Q 735.0 420.0 740.0 420.0 L 779.0 420.0" fill="none" stroke="#7D96AD" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-act)"/>
+    <path d="M 735.0 420.0 L 735.0 442.0 Q 735.0 447.0 740.0 447.0 L 779.0 447.0" fill="none" stroke="#7D96AD" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-act)"/>
     <line x1="235.0" y1="569.0" x2="303.0" y2="569.0" stroke="#C8D2DC" stroke-width="1.25" stroke-dasharray="3 2.5"/>
     <path d="M 207.0 582.5 L 207.0 596.0 Q 207.0 601.0 212.0 601.0 L 251.0 601.0" fill="none" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-pruned)"/>
     <path d="M 207.0 601.0 L 207.0 623.0 Q 207.0 628.0 212.0 628.0 L 251.0 628.0" fill="none" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-pruned)"/>
@@ -115,8 +119,8 @@
     <path d="M 383.0 582.5 L 383.0 686.0 Q 383.0 691.0 388.0 691.0 L 427.0 691.0" fill="none" stroke="#9E6612" stroke-width="1.45" marker-end="url(#arr-acc)"/>
     <line x1="587.0" y1="691.0" x2="655.0" y2="691.0" stroke="#C8D2DC" stroke-width="1.25" stroke-dasharray="3 2.5"/>
     <path d="M 559.0 704.5 L 559.0 720.0 Q 559.0 725.0 564.0 725.0 L 603.0 725.0" fill="none" stroke="#7D96AD" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-act)"/>
-    <path d="M 551.0 704.5 L 551.0 747.0 Q 551.0 752.0 556.0 752.0 L 603.0 752.0" fill="none" stroke="#7D96AD" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-act)"/>
-    <path d="M 551.0 752.0 L 551.0 774.0 Q 551.0 779.0 556.0 779.0 L 603.0 779.0" fill="none" stroke="#7D96AD" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-act)"/>
+    <path d="M 559.0 725.0 L 559.0 747.0 Q 559.0 752.0 564.0 752.0 L 603.0 752.0" fill="none" stroke="#7D96AD" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-act)"/>
+    <path d="M 559.0 752.0 L 559.0 774.0 Q 559.0 779.0 564.0 779.0 L 603.0 779.0" fill="none" stroke="#7D96AD" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-act)"/>
   </g>
   <g id="layer-pills">
     <rect x="77.0" y="134.0" width="48.0" height="22.0" rx="5.5" fill="#6A7C8E"/>
@@ -256,11 +260,11 @@
     <text x="54.0" y="424.5" text-anchor="end" class="math row-lbl-muted">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">14</tspan><tspan dy="-3"></tspan></text>
     <text x="54.0" y="451.5" text-anchor="end" class="math row-lbl-muted">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">15</tspan><tspan dy="-3"></tspan></text>
     <path d="M 416.0 145.5 L 420.0 149.5 L 427.5 140.0" fill="none" stroke="#2D9B45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="193.0" y="221.0" text-anchor="end" class="sans micro" fill="#2E6B9E">LAD (+2)</text>
+    <text x="199.0" y="210.5" text-anchor="end" class="sans micro" fill="#2E6B9E">LAD (+3)</text>
     <path d="M 592.0 179.5 L 596.0 183.5 L 603.5 174.0" fill="none" stroke="#2D9B45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M 592.0 207.5 L 596.0 211.5 L 603.5 202.0" fill="none" stroke="#2D9B45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M 592.0 235.5 L 596.0 239.5 L 603.5 230.0" fill="none" stroke="#2D9B45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="369.0" y="311.0" text-anchor="end" class="sans micro" fill="#2E6B9E">LAD (+2)</text>
+    <text x="375.0" y="300.5" text-anchor="end" class="sans micro" fill="#2E6B9E">LAD (+3)</text>
     <path d="M 768.0 269.5 L 772.0 273.5 L 779.5 264.0" fill="none" stroke="#2D9B45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M 768.0 297.5 L 772.0 301.5 L 779.5 292.0" fill="none" stroke="#2D9B45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M 589.0 313.0 C 595.0 313.0 594.0 323.0 599.0 325.0 C 594.0 327.0 595.0 337.0 589.0 337.0" fill="none" stroke="#9C8B97" stroke-width="1.15"/>
@@ -268,7 +272,7 @@
     <text x="604.0" y="337.5" class="sans micro" fill="#8B7A86">LAD &#x27;the&#x27; ≠ &#x27;a&#x27;</text>
     <text x="551.0" y="362.5" text-anchor="end" class="sans micro" fill="#C95B2B">conflict fallback (no stall)</text>
     <path d="M 944.0 359.5 L 948.0 363.5 L 955.5 354.0" fill="none" stroke="#2D9B45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="721.0" y="432.5" text-anchor="end" class="sans micro" fill="#7D96AD">LAD (+2)</text>
+    <text x="727.0" y="423.5" text-anchor="end" class="sans micro" fill="#7D96AD">LAD (+3)</text>
     <text x="943.0" y="396.0" class="sans" font-size="13" font-weight="700" fill="#8592A0">...</text>
     <text x="943.0" y="423.0" class="sans" font-size="13" font-weight="700" fill="#8592A0">...</text>
     <text x="943.0" y="450.0" class="sans" font-size="13" font-weight="700" fill="#8592A0">...</text>
@@ -283,48 +287,50 @@
     <text x="54.0" y="756.5" text-anchor="end" class="math row-lbl-muted">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">9</tspan><tspan dy="-3"></tspan></text>
     <text x="54.0" y="783.5" text-anchor="end" class="math row-lbl-muted">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">10</tspan><tspan dy="-3"></tspan></text>
     <path d="M 416.0 564.5 L 425.0 573.5 M 425.0 564.5 L 416.0 573.5" fill="none" stroke="#D64545" stroke-width="2.1" stroke-linecap="round"/>
+    <text x="199.0" y="631.5" text-anchor="end" class="sans micro" fill="#8B7A86">LAD (+3)</text>
     <path d="M 413.0 589.0 C 419.0 589.0 418.0 626.0 423.0 628.0 C 418.0 630.0 419.0 667.0 413.0 667.0" fill="none" stroke="#9C8B97" stroke-width="1.15"/>
     <text x="428.0" y="628.5" class="sans pruned-tag">PRUNED!</text>
     <text x="428.0" y="640.5" class="sans micro" fill="#8B7A86">anchor miss</text>
     <text x="506.0" y="716.0" text-anchor="middle" class="sans micro" fill="#D64545">stall (0 tok)</text>
     <path d="M 768.0 691.5 L 772.0 695.5 L 779.5 686.0" fill="none" stroke="#2D9B45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="551.0" y="755.5" text-anchor="end" class="sans micro" fill="#7D96AD">LAD (+3)</text>
     <text x="767.0" y="728.0" class="sans" font-size="13" font-weight="700" fill="#8592A0">...</text>
     <text x="767.0" y="755.0" class="sans" font-size="13" font-weight="700" fill="#8592A0">...</text>
     <text x="767.0" y="782.0" class="sans" font-size="13" font-weight="700" fill="#8592A0">...</text>
     <rect x="792.0" y="524.0" width="264.0" height="262.0" rx="12" fill="#FFFFFF" stroke="#2A2A2A" stroke-width="1.2"/>
     <text x="924.0" y="545.0" text-anchor="middle" class="sans not-title">Notations</text>
-    <rect x="820.0" y="554.0" width="64" height="19" rx="5" fill="#6A7C8E"/>
-    <text x="852.0" y="567.0" text-anchor="middle" class="sans" font-size="9.5" font-weight="700" fill="#FFFFFF">P (26L)</text>
-    <rect x="892.0" y="554.0" width="64" height="19" rx="5" fill="#2E6B9E"/>
-    <text x="924.0" y="567.0" text-anchor="middle" class="sans" font-size="9.5" font-weight="700" fill="#FFFFFF">r=1 (28L)</text>
-    <rect x="964.0" y="554.0" width="64" height="19" rx="5" fill="#1F828E"/>
-    <text x="996.0" y="567.0" text-anchor="middle" class="sans" font-size="9.5" font-weight="700" fill="#FFFFFF">C@1 (24L)</text>
-    <rect x="856.0" y="579.0" width="64" height="19" rx="5" fill="#3E8E4B"/>
-    <text x="888.0" y="592.0" text-anchor="middle" class="sans" font-size="9.5" font-weight="700" fill="#FFFFFF">r=2 (28L)</text>
-    <rect x="928.0" y="579.0" width="64" height="19" rx="5" fill="#B37921"/>
-    <text x="960.0" y="592.0" text-anchor="middle" class="sans" font-size="9.5" font-weight="700" fill="#FFFFFF">C@2 (24L)</text>
+    <rect x="815.0" y="554.0" width="68" height="19" rx="5" fill="#6A7C8E"/>
+    <text x="849.0" y="567.0" text-anchor="middle" class="sans" font-size="9.2" font-weight="700" fill="#FFFFFF">P (26L)</text>
+    <rect x="890.0" y="554.0" width="68" height="19" rx="5" fill="#2E6B9E"/>
+    <text x="924.0" y="567.0" text-anchor="middle" class="sans" font-size="9.2" font-weight="700" fill="#FFFFFF">r=1 (28L)</text>
+    <rect x="965.0" y="554.0" width="68" height="19" rx="5" fill="#1F828E"/>
+    <text x="999.0" y="567.0" text-anchor="middle" class="sans" font-size="9.2" font-weight="700" fill="#FFFFFF">C@1 (24L)</text>
+    <rect x="852.5" y="579.0" width="68" height="19" rx="5" fill="#3E8E4B"/>
+    <text x="886.5" y="592.0" text-anchor="middle" class="sans" font-size="9.2" font-weight="700" fill="#FFFFFF">r=2 (28L)</text>
+    <rect x="927.5" y="579.0" width="68" height="19" rx="5" fill="#B37921"/>
+    <text x="961.5" y="592.0" text-anchor="middle" class="sans" font-size="9.2" font-weight="700" fill="#FFFFFF">C@2 (24L)</text>
     <text x="924.0" y="612.0" text-anchor="middle" class="sans not-sub">GLM-5.4 Stage (P + B + C = 78L / step)</text>
     <line x1="806.0" y1="619.0" x2="1042.0" y2="619.0" stroke="#E3E8EE" stroke-width="1"/>
-    <rect x="807.6" y="627.6" width="50.8" height="23.8" rx="7.5" fill="none" stroke="#9E6612" stroke-width="1.5"/>
-    <rect x="810.0" y="630.0" width="46.0" height="19.0" rx="5.5" fill="#B37921"/>
-    <text x="833.0" y="643.1" text-anchor="middle" class="mono tok-w">Paris</text>
-    <line x1="859.0" y1="639.5" x2="882.0" y2="639.5" stroke="#9E6612" stroke-width="1.45" marker-end="url(#arr-acc)"/>
-    <text x="890.0" y="643.0" class="sans not-txt">accepted / committed</text>
-    <rect x="810.0" y="656.0" width="46.0" height="19.0" rx="5.5" fill="#FFFFFF" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3.5 2.3"/>
-    <text x="833.0" y="669.1" text-anchor="middle" class="mono tok-pruned">the</text>
-    <line x1="859.0" y1="665.5" x2="882.0" y2="665.5" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-pruned)"/>
-    <text x="890.0" y="669.0" class="sans not-txt">pruned branch</text>
-    <rect x="810.0" y="682.0" width="46.0" height="19.0" rx="5.5" fill="#90C0C7"/>
-    <text x="833.0" y="695.1" text-anchor="middle" class="mono tok-act">is</text>
-    <line x1="859.0" y1="691.5" x2="882.0" y2="691.5" stroke="#7D96AD" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-act)"/>
-    <text x="890.0" y="695.0" class="sans not-txt">active branch</text>
-    <line x1="812.0" y1="714.0" x2="854.0" y2="714.0" stroke="#2E6B9E" stroke-width="1.4" marker-end="url(#arr-lad)"/>
-    <text x="862.0" y="717.5" class="sans not-txt"><tspan font-weight="700">LAD (+K): </tspan>lookahead draft</text>
-    <line x1="812.0" y1="736.0" x2="854.0" y2="736.0" stroke="#C95B2B" stroke-width="1.4" stroke-dasharray="3.5 2" marker-end="url(#arr-conf)"/>
-    <text x="862.0" y="739.5" class="sans not-txt"><tspan font-weight="700">fallback: </tspan>d₁ conflict branch</text>
-    <path d="M 814.0 759.5 L 818.0 763.5 L 825.5 754.0" fill="none" stroke="#2D9B45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="832.0" y="762.5" class="sans not-txt">accept</text>
-    <path d="M 902.0 754.5 L 911.0 763.5 M 911.0 754.5 L 902.0 763.5" fill="none" stroke="#D64545" stroke-width="2.1" stroke-linecap="round"/>
-    <text x="918.0" y="762.5" class="sans not-txt">reject</text>
+    <rect x="805.6" y="627.6" width="50.8" height="23.8" rx="7.5" fill="none" stroke="#9E6612" stroke-width="1.5"/>
+    <rect x="808.0" y="630.0" width="46.0" height="19.0" rx="5.5" fill="#B37921"/>
+    <text x="831.0" y="643.1" text-anchor="middle" class="mono tok-w">Paris</text>
+    <line x1="857.0" y1="639.5" x2="880.0" y2="639.5" stroke="#9E6612" stroke-width="1.45" marker-end="url(#arr-acc)"/>
+    <text x="888.0" y="643.0" class="sans not-txt">accepted / committed</text>
+    <rect x="808.0" y="656.0" width="46.0" height="19.0" rx="5.5" fill="#FFFFFF" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3.5 2.3"/>
+    <text x="831.0" y="669.1" text-anchor="middle" class="mono tok-pruned">the</text>
+    <line x1="857.0" y1="665.5" x2="880.0" y2="665.5" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-pruned)"/>
+    <text x="888.0" y="669.0" class="sans not-txt">pruned branch</text>
+    <rect x="808.0" y="682.0" width="46.0" height="19.0" rx="5.5" fill="#90C0C7"/>
+    <text x="831.0" y="695.1" text-anchor="middle" class="mono tok-act">is</text>
+    <line x1="857.0" y1="691.5" x2="880.0" y2="691.5" stroke="#7D96AD" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-act)"/>
+    <text x="888.0" y="695.0" class="sans not-txt">active branch</text>
+    <line x1="810.0" y1="714.0" x2="852.0" y2="714.0" stroke="#2E6B9E" stroke-width="1.4" marker-end="url(#arr-lad)"/>
+    <text x="860.0" y="717.5" class="sans not-txt"><tspan font-weight="700">LAD (+3): </tspan>lookahead block</text>
+    <line x1="810.0" y1="736.0" x2="852.0" y2="736.0" stroke="#C95B2B" stroke-width="1.4" stroke-dasharray="3.5 2" marker-end="url(#arr-conf)"/>
+    <text x="860.0" y="739.5" class="sans not-txt"><tspan font-weight="700">fallback: </tspan>d₁ conflict branch</text>
+    <path d="M 812.0 759.5 L 816.0 763.5 L 823.5 754.0" fill="none" stroke="#2D9B45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="830.0" y="762.5" class="sans not-txt">accept</text>
+    <path d="M 900.0 754.5 L 909.0 763.5 M 909.0 754.5 L 900.0 763.5" fill="none" stroke="#D64545" stroke-width="2.1" stroke-linecap="round"/>
+    <text x="916.0" y="762.5" class="sans not-txt">reject</text>
   </g>
 </svg>

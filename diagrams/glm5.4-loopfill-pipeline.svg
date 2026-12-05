@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 710" width="1080" height="710" role="img" aria-label="LoopFill Pipeline on GLM-5.4 (Section 4.4)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1148 718" width="1148" height="718" role="img" aria-label="LoopFill Pipeline on GLM-5.4 (Section 4.4)">
   <defs>
     <style>
       .sans { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
@@ -14,6 +14,7 @@
       .tok-sm { font-size: 9.2px; font-weight: 700; fill: #FFFFFF; }
       .tok-pruned { font-size: 10px; font-weight: 500; fill: #8B7A86; }
       .tok-act { font-size: 10px; font-weight: 700; fill: #263D52; }
+      .tok-suf-act { font-size: 10px; font-weight: 700; fill: #372859; }
       .micro { font-size: 9.5px; font-weight: 600; }
       .pruned-tag { font-size: 10.5px; font-weight: 700; fill: #8B7A86; }
       .not-title { font-size: 13px; font-weight: 700; fill: #1E242B; }
@@ -29,82 +30,85 @@
     <marker id="arr-act" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
       <path d="M 1 2 L 8 5 L 1 8 z" fill="#7D96AD"/>
     </marker>
-    <marker id="arr-lad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-      <path d="M 1 1.8 L 8.2 5 L 1 8.2 z" fill="#2E6B9E"/>
+    <marker id="arr-lad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M 1 1.6 L 8.3 5 L 1 8.4 z" fill="#2E6B9E"/>
     </marker>
-    <marker id="arr-suf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-      <path d="M 1 1.8 L 8.2 5 L 1 8.2 z" fill="#1F828E"/>
+    <marker id="arr-suf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M 1 1.6 L 8.3 5 L 1 8.4 z" fill="#2E6B9E"/>
+    </marker>
+    <marker id="arr-suf-act" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 1 1.8 L 8.2 5 L 1 8.2 z" fill="#2E6B9E"/>
     </marker>
     <marker id="arr-conf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
       <path d="M 1 1.8 L 8.2 5 L 1 8.2 z" fill="#C95B2B"/>
     </marker>
   </defs>
-  <rect x="0" y="0" width="1080" height="710" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1148" height="718" fill="#FFFFFF"/>
   <g id="layer-grid">
-    <rect x="24" y="14" width="1032" height="52" rx="8" fill="#FCF9F2" stroke="#2A2A2A" stroke-width="1.15"/>
-    <text x="540.0" y="35" text-anchor="middle" class="sans" font-size="12.5" fill="#1E242B"><tspan font-weight="700">Prompt </tspan><tspan class="math">x</tspan><tspan font-size="9" dy="3">1:3</tspan><tspan dy="-3">: </tspan><tspan class="mono" font-size="12">I would like</tspan><tspan class="sans" font-size="11" fill="#6E7B88">   ·   GLM-5.4: T = 2, d₁ = 1, k = 2 · Suffix: &quot;to join Lean&quot;</tspan></text>
-    <text x="540.0" y="55" text-anchor="middle" class="sans" font-size="12.5" fill="#1E242B"><tspan font-weight="700">Ground Truth Generation </tspan><tspan class="math">x</tspan><tspan font-size="9" dy="3">4:9</tspan><tspan dy="-3">: </tspan><tspan class="mono" font-size="12">to join Lean Club soon !</tspan></text>
-    <rect x="66.0" y="128.0" width="176.0" height="268.0" fill="#F2F5F8"/>
+    <rect x="24" y="14" width="1100" height="52" rx="8" fill="#FCF9F2" stroke="#2A2A2A" stroke-width="1.15"/>
+    <text x="574.0" y="35" text-anchor="middle" class="sans" font-size="12.5" fill="#1E242B"><tspan font-weight="700">Prompt </tspan><tspan class="math">x</tspan><tspan font-size="9" dy="3">1:3</tspan><tspan dy="-3">: </tspan><tspan class="mono" font-size="12">I would like</tspan><tspan class="sans" font-size="11" fill="#6E7B88">   ·   GLM-5.4: T = 2, d₁ = 1, k = 2 · Suffix: &quot;to join Lean Club&quot;</tspan></text>
+    <text x="574.0" y="55" text-anchor="middle" class="sans" font-size="12.5" fill="#1E242B"><tspan font-weight="700">Ground Truth Generation </tspan><tspan class="math">x</tspan><tspan font-size="9" dy="3">4:9</tspan><tspan dy="-3">: </tspan><tspan class="mono" font-size="12">to join Lean Club soon !</tspan></text>
+    <rect x="66.0" y="128.0" width="176.0" height="270.0" fill="#F2F5F8"/>
     <text x="154.0" y="113.0" text-anchor="middle" class="sans step-num">Step 1 (top-2+Req)</text>
     <text x="101.0" y="124.0" text-anchor="middle" class="sans stage-lbl">P</text>
     <text x="154.0" y="124.0" text-anchor="middle" class="sans stage-lbl">B</text>
     <text x="207.0" y="124.0" text-anchor="middle" class="sans stage-lbl">C</text>
-    <rect x="242.0" y="128.0" width="176.0" height="268.0" fill="#FFFFFF"/>
+    <rect x="242.0" y="128.0" width="176.0" height="270.0" fill="#FFFFFF"/>
     <text x="330.0" y="113.0" text-anchor="middle" class="sans step-num">Step 2 (δ=1: 1 tok)</text>
     <text x="277.0" y="124.0" text-anchor="middle" class="sans stage-lbl">P</text>
     <text x="330.0" y="124.0" text-anchor="middle" class="sans stage-lbl">B</text>
     <text x="383.0" y="124.0" text-anchor="middle" class="sans stage-lbl">C</text>
-    <rect x="418.0" y="128.0" width="176.0" height="268.0" fill="#F2F5F8"/>
+    <rect x="418.0" y="128.0" width="176.0" height="270.0" fill="#F2F5F8"/>
     <text x="506.0" y="113.0" text-anchor="middle" class="sans step-num">Step 3 (δ=0: 3 tok)</text>
     <text x="453.0" y="124.0" text-anchor="middle" class="sans stage-lbl">P</text>
     <text x="506.0" y="124.0" text-anchor="middle" class="sans stage-lbl">B</text>
     <text x="559.0" y="124.0" text-anchor="middle" class="sans stage-lbl">C</text>
-    <rect x="594.0" y="128.0" width="176.0" height="268.0" fill="#FFFFFF"/>
+    <rect x="594.0" y="128.0" width="176.0" height="270.0" fill="#FFFFFF"/>
     <text x="682.0" y="113.0" text-anchor="middle" class="sans step-num">Step 4 (1 tok)</text>
     <text x="629.0" y="124.0" text-anchor="middle" class="sans stage-lbl">P</text>
     <text x="682.0" y="124.0" text-anchor="middle" class="sans stage-lbl">B</text>
     <text x="735.0" y="124.0" text-anchor="middle" class="sans stage-lbl">C</text>
-    <rect x="66.0" y="474.0" width="176.0" height="205.0" fill="#F2F5F8"/>
-    <text x="154.0" y="459.0" text-anchor="middle" class="sans step-num">Step 1</text>
-    <text x="101.0" y="470.0" text-anchor="middle" class="sans stage-lbl">P</text>
-    <text x="154.0" y="470.0" text-anchor="middle" class="sans stage-lbl">B</text>
-    <text x="207.0" y="470.0" text-anchor="middle" class="sans stage-lbl">C</text>
-    <rect x="242.0" y="474.0" width="176.0" height="205.0" fill="#FFFFFF"/>
-    <text x="330.0" y="459.0" text-anchor="middle" class="sans step-num">Step 2 (both miss)</text>
-    <text x="277.0" y="470.0" text-anchor="middle" class="sans stage-lbl">P</text>
-    <text x="330.0" y="470.0" text-anchor="middle" class="sans stage-lbl">B</text>
-    <text x="383.0" y="470.0" text-anchor="middle" class="sans stage-lbl">C</text>
-    <rect x="418.0" y="474.0" width="176.0" height="205.0" fill="#F2F5F8"/>
-    <text x="506.0" y="459.0" text-anchor="middle" class="sans step-num">Step 3 (δ=2: stall)</text>
-    <text x="453.0" y="470.0" text-anchor="middle" class="sans stage-lbl">P</text>
-    <text x="506.0" y="470.0" text-anchor="middle" class="sans stage-lbl">B</text>
-    <text x="559.0" y="470.0" text-anchor="middle" class="sans stage-lbl">C</text>
-    <rect x="594.0" y="474.0" width="176.0" height="205.0" fill="#FFFFFF"/>
-    <text x="682.0" y="459.0" text-anchor="middle" class="sans step-num">Step 4 (recover)</text>
-    <text x="629.0" y="470.0" text-anchor="middle" class="sans stage-lbl">P</text>
-    <text x="682.0" y="470.0" text-anchor="middle" class="sans stage-lbl">B</text>
-    <text x="735.0" y="470.0" text-anchor="middle" class="sans stage-lbl">C</text>
+    <rect x="66.0" y="482.0" width="176.0" height="205.0" fill="#F2F5F8"/>
+    <text x="154.0" y="467.0" text-anchor="middle" class="sans step-num">Step 1</text>
+    <text x="101.0" y="478.0" text-anchor="middle" class="sans stage-lbl">P</text>
+    <text x="154.0" y="478.0" text-anchor="middle" class="sans stage-lbl">B</text>
+    <text x="207.0" y="478.0" text-anchor="middle" class="sans stage-lbl">C</text>
+    <rect x="242.0" y="482.0" width="176.0" height="205.0" fill="#FFFFFF"/>
+    <text x="330.0" y="467.0" text-anchor="middle" class="sans step-num">Step 2 (both miss)</text>
+    <text x="277.0" y="478.0" text-anchor="middle" class="sans stage-lbl">P</text>
+    <text x="330.0" y="478.0" text-anchor="middle" class="sans stage-lbl">B</text>
+    <text x="383.0" y="478.0" text-anchor="middle" class="sans stage-lbl">C</text>
+    <rect x="418.0" y="482.0" width="176.0" height="205.0" fill="#F2F5F8"/>
+    <text x="506.0" y="467.0" text-anchor="middle" class="sans step-num">Step 3 (δ=2: stall)</text>
+    <text x="453.0" y="478.0" text-anchor="middle" class="sans stage-lbl">P</text>
+    <text x="506.0" y="478.0" text-anchor="middle" class="sans stage-lbl">B</text>
+    <text x="559.0" y="478.0" text-anchor="middle" class="sans stage-lbl">C</text>
+    <rect x="594.0" y="482.0" width="176.0" height="205.0" fill="#FFFFFF"/>
+    <text x="682.0" y="467.0" text-anchor="middle" class="sans step-num">Step 4 (recover)</text>
+    <text x="629.0" y="478.0" text-anchor="middle" class="sans stage-lbl">P</text>
+    <text x="682.0" y="478.0" text-anchor="middle" class="sans stage-lbl">B</text>
+    <text x="735.0" y="478.0" text-anchor="middle" class="sans stage-lbl">C</text>
   </g>
   <g id="layer-arrows">
     <line x1="235.0" y1="147.0" x2="303.0" y2="147.0" stroke="#C8D2DC" stroke-width="1.25" stroke-dasharray="3 2.5"/>
     <path d="M 214.0 161.5 L 214.0 176.0 Q 214.0 181.0 219.0 181.0 L 251.0 181.0" fill="none" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-pruned)"/>
-    <path d="M 207.0 161.5 L 207.0 210.0 Q 207.0 215.0 212.0 215.0 L 251.0 215.0" fill="none" stroke="#9E6612" stroke-width="1.45" marker-end="url(#arr-acc)"/>
-    <path d="M 199.0 161.5 L 199.0 238.0 Q 199.0 243.0 204.0 243.0 L 251.0 243.0" fill="none" stroke="#1F828E" stroke-width="1.2" marker-end="url(#arr-suf)"/>
-    <path d="M 199.0 243.0 L 199.0 266.0 Q 199.0 271.0 204.0 271.0 L 251.0 271.0" fill="none" stroke="#1F828E" stroke-width="1.2" marker-end="url(#arr-suf)"/>
+    <path d="M 203.0 161.5 L 203.0 210.0 Q 203.0 215.0 208.0 215.0 L 251.0 215.0" fill="none" stroke="#2E6B9E" stroke-width="1.35" marker-end="url(#arr-suf)"/>
+    <path d="M 203.0 215.0 L 203.0 238.0 Q 203.0 243.0 208.0 243.0 L 251.0 243.0" fill="none" stroke="#2E6B9E" stroke-width="1.35" marker-end="url(#arr-suf)"/>
+    <path d="M 203.0 243.0 L 203.0 266.0 Q 203.0 271.0 208.0 271.0 L 251.0 271.0" fill="none" stroke="#2E6B9E" stroke-width="1.35" marker-end="url(#arr-suf)"/>
     <line x1="411.0" y1="215.0" x2="479.0" y2="215.0" stroke="#C8D2DC" stroke-width="1.25" stroke-dasharray="3 2.5"/>
     <line x1="411.0" y1="243.0" x2="479.0" y2="243.0" stroke="#C8D2DC" stroke-width="1.25" stroke-dasharray="3 2.5"/>
     <line x1="411.0" y1="271.0" x2="479.0" y2="271.0" stroke="#C8D2DC" stroke-width="1.25" stroke-dasharray="3 2.5"/>
-    <path d="M 389.0 285.5 L 389.0 302.0 Q 389.0 307.0 394.0 307.0 L 427.0 307.0" fill="none" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-pruned)"/>
-    <path d="M 381.0 285.5 L 381.0 334.0 Q 381.0 339.0 386.0 339.0 L 427.0 339.0" fill="none" stroke="#9E6612" stroke-width="1.45" marker-end="url(#arr-acc)"/>
-    <line x1="587.0" y1="339.0" x2="655.0" y2="339.0" stroke="#C8D2DC" stroke-width="1.25" stroke-dasharray="3 2.5"/>
-    <path d="M 559.0 352.5 L 559.0 366.0 Q 559.0 371.0 564.0 371.0 L 603.0 371.0" fill="none" stroke="#7D96AD" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-act)"/>
-    <line x1="235.0" y1="493.0" x2="303.0" y2="493.0" stroke="#C8D2DC" stroke-width="1.25" stroke-dasharray="3 2.5"/>
-    <path d="M 211.0 507.5 L 211.0 522.0 Q 211.0 527.0 216.0 527.0 L 251.0 527.0" fill="none" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-pruned)"/>
-    <path d="M 203.0 507.5 L 203.0 549.0 Q 203.0 554.0 208.0 554.0 L 251.0 554.0" fill="none" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-pruned)"/>
-    <path d="M 383.0 506.5 L 383.0 586.0 Q 383.0 591.0 388.0 591.0 L 427.0 591.0" fill="none" stroke="#9E6612" stroke-width="1.45" marker-end="url(#arr-acc)"/>
-    <line x1="587.0" y1="591.0" x2="655.0" y2="591.0" stroke="#C8D2DC" stroke-width="1.25" stroke-dasharray="3 2.5"/>
-    <path d="M 559.0 604.5 L 559.0 620.0 Q 559.0 625.0 564.0 625.0 L 603.0 625.0" fill="none" stroke="#7D96AD" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-act)"/>
-    <path d="M 551.0 604.5 L 551.0 647.0 Q 551.0 652.0 556.0 652.0 L 603.0 652.0" fill="none" stroke="#7D96AD" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-act)"/>
+    <path d="M 383.0 284.5 L 383.0 302.0 Q 383.0 307.0 388.0 307.0 L 427.0 307.0" fill="none" stroke="#9E6612" stroke-width="1.45" marker-end="url(#arr-acc)"/>
+    <line x1="587.0" y1="307.0" x2="655.0" y2="307.0" stroke="#C8D2DC" stroke-width="1.25" stroke-dasharray="3 2.5"/>
+    <path d="M 564.0 321.5 L 564.0 336.0 Q 564.0 341.0 569.0 341.0 L 603.0 341.0" fill="none" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-pruned)"/>
+    <path d="M 556.0 321.5 L 556.0 368.0 Q 556.0 373.0 561.0 373.0 L 603.0 373.0" fill="none" stroke="#9E6612" stroke-width="1.45" marker-end="url(#arr-acc)"/>
+    <line x1="235.0" y1="501.0" x2="303.0" y2="501.0" stroke="#C8D2DC" stroke-width="1.25" stroke-dasharray="3 2.5"/>
+    <path d="M 207.0 515.5 L 207.0 530.0 Q 207.0 535.0 212.0 535.0 L 251.0 535.0" fill="none" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-pruned)"/>
+    <path d="M 207.0 535.0 L 207.0 557.0 Q 207.0 562.0 212.0 562.0 L 251.0 562.0" fill="none" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-pruned)"/>
+    <path d="M 383.0 514.5 L 383.0 594.0 Q 383.0 599.0 388.0 599.0 L 427.0 599.0" fill="none" stroke="#9E6612" stroke-width="1.45" marker-end="url(#arr-acc)"/>
+    <line x1="587.0" y1="599.0" x2="655.0" y2="599.0" stroke="#C8D2DC" stroke-width="1.25" stroke-dasharray="3 2.5"/>
+    <path d="M 559.0 612.5 L 559.0 628.0 Q 559.0 633.0 564.0 633.0 L 603.0 633.0" fill="none" stroke="#2E6B9E" stroke-width="1.35" marker-end="url(#arr-suf)"/>
+    <path d="M 559.0 633.0 L 559.0 655.0 Q 559.0 660.0 564.0 660.0 L 603.0 660.0" fill="none" stroke="#2E6B9E" stroke-width="1.35" marker-end="url(#arr-suf)"/>
   </g>
   <g id="layer-pills">
     <rect x="77.0" y="136.0" width="48.0" height="22.0" rx="5.5" fill="#6A7C8E"/>
@@ -142,68 +146,71 @@
     <text x="559.0" y="246.6" text-anchor="middle" class="mono tok-w">Lean</text>
     <rect x="253.0" y="260.0" width="48.0" height="22.0" rx="5.5" fill="#6A7C8E"/>
     <rect x="306.0" y="260.0" width="48.0" height="22.0" rx="5.5" fill="#2E6B9E"/>
-    <rect x="356.6" y="256.1" width="52.8" height="29.8" rx="7.5" fill="none" stroke="#9E6612" stroke-width="1.5"/>
-    <rect x="359.0" y="258.5" width="48.0" height="25.0" rx="5.5" fill="#1F828E"/>
-    <line x1="364.0" y1="271.0" x2="402.0" y2="271.0" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="0.75"/>
-    <text x="383.0" y="268.5" text-anchor="middle" class="mono" font-size="8.8" font-weight="700" fill="#FFFFFF" fill-opacity="1.0">Club</text>
-    <text x="383.0" y="280.0" text-anchor="middle" class="mono" font-size="8.8" font-weight="600" fill="#FFFFFF" fill-opacity="0.58">Hub</text>
+    <rect x="356.6" y="257.6" width="52.8" height="26.8" rx="7.5" fill="none" stroke="#9E6612" stroke-width="1.5"/>
+    <rect x="359.0" y="260.0" width="48.0" height="22.0" rx="5.5" fill="#1F828E"/>
+    <text x="383.0" y="274.6" text-anchor="middle" class="mono tok-w">Club</text>
     <rect x="482.0" y="260.0" width="48.0" height="22.0" rx="5.5" fill="#3E8E4B"/>
     <rect x="532.6" y="257.6" width="52.8" height="26.8" rx="7.5" fill="none" stroke="#9E6612" stroke-width="1.5"/>
     <rect x="535.0" y="260.0" width="48.0" height="22.0" rx="5.5" fill="#B37921"/>
     <text x="559.0" y="274.6" text-anchor="middle" class="mono tok-w">Club</text>
-    <rect x="429.0" y="296.0" width="48.0" height="22.0" rx="5.5" fill="#FFFFFF" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3.5 2.3"/>
-    <rect x="482.0" y="296.0" width="48.0" height="22.0" rx="5.5" fill="#FFFFFF" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3.5 2.3"/>
-    <rect x="535.0" y="296.0" width="48.0" height="22.0" rx="5.5" fill="#FFFFFF" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3.5 2.3"/>
-    <text x="559.0" y="310.6" text-anchor="middle" class="mono tok-pruned">for</text>
-    <rect x="429.0" y="328.0" width="48.0" height="22.0" rx="5.5" fill="#6A7C8E"/>
-    <rect x="482.0" y="328.0" width="48.0" height="22.0" rx="5.5" fill="#2E6B9E"/>
-    <rect x="532.6" y="325.6" width="52.8" height="26.8" rx="7.5" fill="none" stroke="#9E6612" stroke-width="1.5"/>
-    <rect x="535.0" y="328.0" width="48.0" height="22.0" rx="5.5" fill="#1F828E"/>
-    <text x="559.0" y="342.6" text-anchor="middle" class="mono tok-w">soon</text>
-    <rect x="658.0" y="328.0" width="48.0" height="22.0" rx="5.5" fill="#3E8E4B"/>
-    <rect x="708.6" y="325.6" width="52.8" height="26.8" rx="7.5" fill="none" stroke="#9E6612" stroke-width="1.5"/>
-    <rect x="711.0" y="328.0" width="48.0" height="22.0" rx="5.5" fill="#B37921"/>
-    <text x="735.0" y="342.6" text-anchor="middle" class="mono tok-w">soon</text>
-    <rect x="605.0" y="360.0" width="48.0" height="22.0" rx="5.5" fill="#BCC7D1"/>
-    <rect x="658.0" y="360.0" width="48.0" height="22.0" rx="5.5" fill="#9BB9D3"/>
-    <rect x="711.0" y="360.0" width="48.0" height="22.0" rx="5.5" fill="#90C0C7"/>
-    <text x="735.0" y="374.6" text-anchor="middle" class="mono tok-act">!</text>
-    <rect x="77.0" y="482.0" width="48.0" height="22.0" rx="5.5" fill="#6A7C8E"/>
-    <rect x="130.0" y="482.0" width="48.0" height="22.0" rx="5.5" fill="#2E6B9E"/>
-    <rect x="180.8" y="478.3" width="52.4" height="29.4" rx="7.3" fill="none" stroke="#1F828E" stroke-width="1.15" stroke-dasharray="3 2.2"/>
-    <rect x="183.0" y="480.5" width="48.0" height="25.0" rx="5.5" fill="#1F828E"/>
-    <line x1="188.0" y1="493.0" x2="226.0" y2="493.0" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="0.75"/>
-    <text x="207.0" y="490.5" text-anchor="middle" class="mono" font-size="8.8" font-weight="600" fill="#FFFFFF" fill-opacity="1.0">a</text>
-    <text x="207.0" y="502.0" text-anchor="middle" class="mono" font-size="8.8" font-weight="600" fill="#FFFFFF" fill-opacity="1.0">some</text>
-    <rect x="306.0" y="482.0" width="48.0" height="22.0" rx="5.5" fill="#3E8E4B"/>
-    <rect x="356.6" y="479.6" width="52.8" height="26.8" rx="7.5" fill="none" stroke="#9E6612" stroke-width="1.5"/>
-    <rect x="359.0" y="482.0" width="48.0" height="22.0" rx="5.5" fill="#B37921"/>
-    <text x="383.0" y="496.6" text-anchor="middle" class="mono tok-w">to</text>
-    <rect x="253.0" y="516.0" width="48.0" height="22.0" rx="5.5" fill="#FFFFFF" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3.5 2.3"/>
-    <rect x="306.0" y="516.0" width="48.0" height="22.0" rx="5.5" fill="#FFFFFF" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3.5 2.3"/>
-    <rect x="359.0" y="516.0" width="48.0" height="22.0" rx="5.5" fill="#FFFFFF" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3.5 2.3"/>
-    <text x="383.0" y="530.6" text-anchor="middle" class="mono tok-pruned">coffee</text>
-    <rect x="253.0" y="543.0" width="48.0" height="22.0" rx="5.5" fill="#FFFFFF" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3.5 2.3"/>
-    <rect x="306.0" y="543.0" width="48.0" height="22.0" rx="5.5" fill="#FFFFFF" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3.5 2.3"/>
-    <rect x="359.0" y="543.0" width="48.0" height="22.0" rx="5.5" fill="#FFFFFF" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3.5 2.3"/>
-    <text x="383.0" y="557.6" text-anchor="middle" class="mono tok-pruned">tea</text>
-    <rect x="429.0" y="580.0" width="48.0" height="22.0" rx="5.5" fill="#6A7C8E"/>
-    <rect x="482.0" y="580.0" width="48.0" height="22.0" rx="5.5" fill="#2E6B9E"/>
-    <rect x="532.6" y="577.6" width="52.8" height="26.8" rx="7.5" fill="none" stroke="#9E6612" stroke-width="1.5"/>
-    <rect x="535.0" y="580.0" width="48.0" height="22.0" rx="5.5" fill="#1F828E"/>
-    <text x="559.0" y="594.6" text-anchor="middle" class="mono tok-w">join</text>
-    <rect x="658.0" y="580.0" width="48.0" height="22.0" rx="5.5" fill="#3E8E4B"/>
-    <rect x="708.6" y="577.6" width="52.8" height="26.8" rx="7.5" fill="none" stroke="#9E6612" stroke-width="1.5"/>
-    <rect x="711.0" y="580.0" width="48.0" height="22.0" rx="5.5" fill="#B37921"/>
-    <text x="735.0" y="594.6" text-anchor="middle" class="mono tok-w">join</text>
-    <rect x="605.0" y="614.0" width="48.0" height="22.0" rx="5.5" fill="#BCC7D1"/>
-    <rect x="658.0" y="614.0" width="48.0" height="22.0" rx="5.5" fill="#9BB9D3"/>
-    <rect x="711.0" y="614.0" width="48.0" height="22.0" rx="5.5" fill="#90C0C7"/>
-    <text x="735.0" y="628.6" text-anchor="middle" class="mono tok-act">Lean</text>
-    <rect x="605.0" y="641.0" width="48.0" height="22.0" rx="5.5" fill="#BCC7D1"/>
-    <rect x="658.0" y="641.0" width="48.0" height="22.0" rx="5.5" fill="#9BB9D3"/>
-    <rect x="711.0" y="641.0" width="48.0" height="22.0" rx="5.5" fill="#90C0C7"/>
-    <text x="735.0" y="655.6" text-anchor="middle" class="mono tok-act">Club</text>
+    <rect x="429.0" y="296.0" width="48.0" height="22.0" rx="5.5" fill="#6A7C8E"/>
+    <rect x="482.0" y="296.0" width="48.0" height="22.0" rx="5.5" fill="#2E6B9E"/>
+    <rect x="532.6" y="292.1" width="52.8" height="29.8" rx="7.5" fill="none" stroke="#9E6612" stroke-width="1.5"/>
+    <rect x="535.0" y="294.5" width="48.0" height="25.0" rx="5.5" fill="#1F828E"/>
+    <line x1="540.0" y1="307.0" x2="578.0" y2="307.0" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="0.75"/>
+    <text x="559.0" y="304.5" text-anchor="middle" class="mono" font-size="8.8" font-weight="700" fill="#FFFFFF" fill-opacity="1.0">soon</text>
+    <text x="559.0" y="316.0" text-anchor="middle" class="mono" font-size="8.8" font-weight="600" fill="#FFFFFF" fill-opacity="0.58">now</text>
+    <rect x="658.0" y="296.0" width="48.0" height="22.0" rx="5.5" fill="#3E8E4B"/>
+    <rect x="708.6" y="293.6" width="52.8" height="26.8" rx="7.5" fill="none" stroke="#9E6612" stroke-width="1.5"/>
+    <rect x="711.0" y="296.0" width="48.0" height="22.0" rx="5.5" fill="#B37921"/>
+    <text x="735.0" y="310.6" text-anchor="middle" class="mono tok-w">soon</text>
+    <rect x="605.0" y="330.0" width="48.0" height="22.0" rx="5.5" fill="#FFFFFF" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3.5 2.3"/>
+    <rect x="658.0" y="330.0" width="48.0" height="22.0" rx="5.5" fill="#FFFFFF" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3.5 2.3"/>
+    <rect x="711.0" y="330.0" width="48.0" height="22.0" rx="5.5" fill="#FFFFFF" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3.5 2.3"/>
+    <text x="735.0" y="344.6" text-anchor="middle" class="mono tok-pruned">.</text>
+    <rect x="605.0" y="362.0" width="48.0" height="22.0" rx="5.5" fill="#6A7C8E"/>
+    <rect x="658.0" y="362.0" width="48.0" height="22.0" rx="5.5" fill="#2E6B9E"/>
+    <rect x="708.8" y="359.8" width="52.4" height="26.4" rx="7.3" fill="none" stroke="#1F828E" stroke-width="1.15" stroke-dasharray="3 2.2"/>
+    <rect x="711.0" y="362.0" width="48.0" height="22.0" rx="5.5" fill="#1F828E"/>
+    <text x="735.0" y="376.6" text-anchor="middle" class="mono tok-w">!</text>
+    <rect x="77.0" y="490.0" width="48.0" height="22.0" rx="5.5" fill="#6A7C8E"/>
+    <rect x="130.0" y="490.0" width="48.0" height="22.0" rx="5.5" fill="#2E6B9E"/>
+    <rect x="180.8" y="486.3" width="52.4" height="29.4" rx="7.3" fill="none" stroke="#1F828E" stroke-width="1.15" stroke-dasharray="3 2.2"/>
+    <rect x="183.0" y="488.5" width="48.0" height="25.0" rx="5.5" fill="#1F828E"/>
+    <line x1="188.0" y1="501.0" x2="226.0" y2="501.0" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="0.75"/>
+    <text x="207.0" y="498.5" text-anchor="middle" class="mono" font-size="8.8" font-weight="600" fill="#FFFFFF" fill-opacity="1.0">a</text>
+    <text x="207.0" y="510.0" text-anchor="middle" class="mono" font-size="8.8" font-weight="600" fill="#FFFFFF" fill-opacity="1.0">some</text>
+    <rect x="306.0" y="490.0" width="48.0" height="22.0" rx="5.5" fill="#3E8E4B"/>
+    <rect x="356.6" y="487.6" width="52.8" height="26.8" rx="7.5" fill="none" stroke="#9E6612" stroke-width="1.5"/>
+    <rect x="359.0" y="490.0" width="48.0" height="22.0" rx="5.5" fill="#B37921"/>
+    <text x="383.0" y="504.6" text-anchor="middle" class="mono tok-w">to</text>
+    <rect x="253.0" y="524.0" width="48.0" height="22.0" rx="5.5" fill="#FFFFFF" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3.5 2.3"/>
+    <rect x="306.0" y="524.0" width="48.0" height="22.0" rx="5.5" fill="#FFFFFF" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3.5 2.3"/>
+    <rect x="359.0" y="524.0" width="48.0" height="22.0" rx="5.5" fill="#FFFFFF" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3.5 2.3"/>
+    <text x="383.0" y="538.6" text-anchor="middle" class="mono tok-pruned">coffee</text>
+    <rect x="253.0" y="551.0" width="48.0" height="22.0" rx="5.5" fill="#FFFFFF" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3.5 2.3"/>
+    <rect x="306.0" y="551.0" width="48.0" height="22.0" rx="5.5" fill="#FFFFFF" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3.5 2.3"/>
+    <rect x="359.0" y="551.0" width="48.0" height="22.0" rx="5.5" fill="#FFFFFF" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3.5 2.3"/>
+    <text x="383.0" y="565.6" text-anchor="middle" class="mono tok-pruned">tea</text>
+    <rect x="429.0" y="588.0" width="48.0" height="22.0" rx="5.5" fill="#6A7C8E"/>
+    <rect x="482.0" y="588.0" width="48.0" height="22.0" rx="5.5" fill="#2E6B9E"/>
+    <rect x="532.6" y="585.6" width="52.8" height="26.8" rx="7.5" fill="none" stroke="#9E6612" stroke-width="1.5"/>
+    <rect x="535.0" y="588.0" width="48.0" height="22.0" rx="5.5" fill="#1F828E"/>
+    <text x="559.0" y="602.6" text-anchor="middle" class="mono tok-w">join</text>
+    <rect x="658.0" y="588.0" width="48.0" height="22.0" rx="5.5" fill="#3E8E4B"/>
+    <rect x="708.6" y="585.6" width="52.8" height="26.8" rx="7.5" fill="none" stroke="#9E6612" stroke-width="1.5"/>
+    <rect x="711.0" y="588.0" width="48.0" height="22.0" rx="5.5" fill="#B37921"/>
+    <text x="735.0" y="602.6" text-anchor="middle" class="mono tok-w">join</text>
+    <rect x="605.0" y="622.0" width="48.0" height="22.0" rx="5.5" fill="#6A7C8E"/>
+    <rect x="658.0" y="622.0" width="48.0" height="22.0" rx="5.5" fill="#2E6B9E"/>
+    <rect x="708.8" y="619.8" width="52.4" height="26.4" rx="7.3" fill="none" stroke="#1F828E" stroke-width="1.15" stroke-dasharray="3 2.2"/>
+    <rect x="711.0" y="622.0" width="48.0" height="22.0" rx="5.5" fill="#1F828E"/>
+    <text x="735.0" y="636.6" text-anchor="middle" class="mono tok-w">Lean</text>
+    <rect x="605.0" y="649.0" width="48.0" height="22.0" rx="5.5" fill="#6A7C8E"/>
+    <rect x="658.0" y="649.0" width="48.0" height="22.0" rx="5.5" fill="#2E6B9E"/>
+    <rect x="708.8" y="646.8" width="52.4" height="26.4" rx="7.3" fill="none" stroke="#1F828E" stroke-width="1.15" stroke-dasharray="3 2.2"/>
+    <rect x="711.0" y="649.0" width="48.0" height="22.0" rx="5.5" fill="#1F828E"/>
+    <text x="735.0" y="663.6" text-anchor="middle" class="mono tok-w">Club</text>
   </g>
   <g id="layer-overlays">
     <text x="24" y="92" class="sans panel-title">(a) LoopFill: Top-2 Rescue (δ = 1) &amp; Suffix Burst (δ = 0)</text>
@@ -213,71 +220,71 @@
     <text x="54.0" y="219.5" text-anchor="end" class="math row-lbl">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">5</tspan><tspan dy="-3"></tspan></text>
     <text x="54.0" y="247.5" text-anchor="end" class="math row-lbl">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">6</tspan><tspan dy="-3"></tspan></text>
     <text x="54.0" y="275.5" text-anchor="end" class="math row-lbl">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">7</tspan><tspan dy="-3"></tspan></text>
-    <text x="54.0" y="311.5" text-anchor="end" class="math row-lbl-muted">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">8</tspan><tspan dy="-3"></tspan></text>
-    <text x="54.0" y="343.5" text-anchor="end" class="math row-lbl">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">8</tspan><tspan dy="-3"></tspan></text>
-    <text x="54.0" y="375.5" text-anchor="end" class="math row-lbl-muted">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">9</tspan><tspan dy="-3"></tspan></text>
+    <text x="54.0" y="311.5" text-anchor="end" class="math row-lbl">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">8</tspan><tspan dy="-3"></tspan></text>
+    <text x="54.0" y="345.5" text-anchor="end" class="math row-lbl-muted">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">9</tspan><tspan dy="-3"></tspan></text>
+    <text x="54.0" y="377.5" text-anchor="end" class="math row-lbl">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">9</tspan><tspan dy="-3"></tspan></text>
     <path d="M 416.0 147.5 L 420.0 151.5 L 427.5 142.0" fill="none" stroke="#2D9B45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="193.0" y="256.0" text-anchor="end" class="sans micro" fill="#1F828E">Requery (+2)</text>
+    <text x="195.0" y="246.5" text-anchor="end" class="sans micro" fill="#2E6B9E">Suffix (+3)</text>
     <path d="M 413.0 169.0 C 419.0 169.0 418.0 179.0 423.0 181.0 C 418.0 183.0 419.0 193.0 413.0 193.0" fill="none" stroke="#9C8B97" stroke-width="1.15"/>
     <text x="428.0" y="181.5" class="sans pruned-tag">PRUNED!</text>
     <text x="428.0" y="193.5" class="sans micro" fill="#8B7A86">rank-1 miss</text>
     <path d="M 592.0 215.5 L 596.0 219.5 L 603.5 210.0" fill="none" stroke="#2D9B45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M 592.0 243.5 L 596.0 247.5 L 603.5 238.0" fill="none" stroke="#2D9B45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M 592.0 271.5 L 596.0 275.5 L 603.5 266.0" fill="none" stroke="#2D9B45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M 589.0 295.0 C 595.0 295.0 594.0 305.0 599.0 307.0 C 594.0 309.0 595.0 319.0 589.0 319.0" fill="none" stroke="#9C8B97" stroke-width="1.15"/>
-    <text x="604.0" y="307.5" class="sans pruned-tag">PRUNED!</text>
-    <text x="604.0" y="319.5" class="sans micro" fill="#8B7A86">rank-2 miss</text>
-    <path d="M 768.0 339.5 L 772.0 343.5 L 779.5 334.0" fill="none" stroke="#2D9B45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="767.0" y="374.0" class="sans" font-size="13" font-weight="700" fill="#8592A0">...</text>
-    <text x="24" y="438" class="sans panel-title">(b) Suffix &amp; Top-2 Both Miss → Tree Prune &amp; Stall (δ = 2)</text>
-    <text x="770" y="438" text-anchor="end" class="sans summary">2 tokens in 4 steps</text>
-    <text x="54.0" y="497.5" text-anchor="end" class="math row-lbl">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">4</tspan><tspan dy="-3"></tspan></text>
-    <text x="54.0" y="531.5" text-anchor="end" class="math row-lbl-muted">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">5</tspan><tspan dy="-3"></tspan></text>
-    <text x="54.0" y="558.5" text-anchor="end" class="math row-lbl-muted">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">5</tspan><tspan dy="-3"></tspan></text>
-    <text x="54.0" y="595.5" text-anchor="end" class="math row-lbl">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">5</tspan><tspan dy="-3"></tspan></text>
-    <text x="54.0" y="629.5" text-anchor="end" class="math row-lbl-muted">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">6</tspan><tspan dy="-3"></tspan></text>
-    <text x="54.0" y="656.5" text-anchor="end" class="math row-lbl-muted">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">7</tspan><tspan dy="-3"></tspan></text>
-    <path d="M 416.0 488.5 L 425.0 497.5 M 425.0 488.5 L 416.0 497.5" fill="none" stroke="#D64545" stroke-width="2.1" stroke-linecap="round"/>
-    <path d="M 413.0 515.0 C 419.0 515.0 418.0 538.5 423.0 540.5 C 418.0 542.5 419.0 566.0 413.0 566.0" fill="none" stroke="#9C8B97" stroke-width="1.15"/>
-    <text x="428.0" y="541.0" class="sans pruned-tag">PRUNED!</text>
-    <text x="428.0" y="553.0" class="sans micro" fill="#8B7A86">top-2 miss</text>
-    <text x="506.0" y="616.0" text-anchor="middle" class="sans micro" fill="#D64545">stall (0 tok)</text>
-    <path d="M 768.0 591.5 L 772.0 595.5 L 779.5 586.0" fill="none" stroke="#2D9B45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="545.0" y="637.5" text-anchor="end" class="sans micro" fill="#1F828E">Requery</text>
-    <text x="767.0" y="628.0" class="sans" font-size="13" font-weight="700" fill="#8592A0">...</text>
-    <text x="767.0" y="655.0" class="sans" font-size="13" font-weight="700" fill="#8592A0">...</text>
-    <rect x="792.0" y="235.0" width="264.0" height="242.0" rx="12" fill="#FFFFFF" stroke="#2A2A2A" stroke-width="1.2"/>
-    <text x="924.0" y="256.0" text-anchor="middle" class="sans not-title">Notations</text>
-    <rect x="820.0" y="265.0" width="64" height="19" rx="5" fill="#6A7C8E"/>
-    <text x="852.0" y="278.0" text-anchor="middle" class="sans" font-size="9.5" font-weight="700" fill="#FFFFFF">P (26L)</text>
-    <rect x="892.0" y="265.0" width="64" height="19" rx="5" fill="#2E6B9E"/>
-    <text x="924.0" y="278.0" text-anchor="middle" class="sans" font-size="9.5" font-weight="700" fill="#FFFFFF">r=1 (28L)</text>
-    <rect x="964.0" y="265.0" width="64" height="19" rx="5" fill="#1F828E"/>
-    <text x="996.0" y="278.0" text-anchor="middle" class="sans" font-size="9.5" font-weight="700" fill="#FFFFFF">C@1 (24L)</text>
-    <rect x="856.0" y="290.0" width="64" height="19" rx="5" fill="#3E8E4B"/>
-    <text x="888.0" y="303.0" text-anchor="middle" class="sans" font-size="9.5" font-weight="700" fill="#FFFFFF">r=2 (28L)</text>
-    <rect x="928.0" y="290.0" width="64" height="19" rx="5" fill="#B37921"/>
-    <text x="960.0" y="303.0" text-anchor="middle" class="sans" font-size="9.5" font-weight="700" fill="#FFFFFF">C@2 (24L)</text>
-    <text x="924.0" y="323.0" text-anchor="middle" class="sans not-sub">GLM-5.4 Stage (P + B + C = 78L / step)</text>
-    <line x1="806.0" y1="330.0" x2="1042.0" y2="330.0" stroke="#E3E8EE" stroke-width="1"/>
-    <rect x="807.6" y="338.6" width="50.8" height="23.8" rx="7.5" fill="none" stroke="#9E6612" stroke-width="1.5"/>
-    <rect x="810.0" y="341.0" width="46.0" height="19.0" rx="5.5" fill="#B37921"/>
-    <text x="833.0" y="354.1" text-anchor="middle" class="mono tok-w">Paris</text>
-    <line x1="859.0" y1="350.5" x2="882.0" y2="350.5" stroke="#9E6612" stroke-width="1.45" marker-end="url(#arr-acc)"/>
-    <text x="890.0" y="354.0" class="sans not-txt">accepted / committed</text>
-    <rect x="810.0" y="367.0" width="46.0" height="19.0" rx="5.5" fill="#FFFFFF" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3.5 2.3"/>
-    <text x="833.0" y="380.1" text-anchor="middle" class="mono tok-pruned">the</text>
-    <line x1="859.0" y1="376.5" x2="882.0" y2="376.5" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-pruned)"/>
-    <text x="890.0" y="380.0" class="sans not-txt">pruned branch</text>
-    <rect x="810.0" y="393.0" width="46.0" height="19.0" rx="5.5" fill="#90C0C7"/>
-    <text x="833.0" y="406.1" text-anchor="middle" class="mono tok-act">is</text>
-    <line x1="859.0" y1="402.5" x2="882.0" y2="402.5" stroke="#7D96AD" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-act)"/>
-    <text x="890.0" y="406.0" class="sans not-txt">active branch</text>
-    <line x1="812.0" y1="425.0" x2="854.0" y2="425.0" stroke="#1F828E" stroke-width="1.4" marker-end="url(#arr-suf)"/>
-    <text x="862.0" y="428.5" class="sans not-txt"><tspan font-weight="700">Requery: </tspan>suffix tree (δ = 0)</text>
-    <path d="M 814.0 448.5 L 818.0 452.5 L 825.5 443.0" fill="none" stroke="#2D9B45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="832.0" y="451.5" class="sans not-txt">accept</text>
-    <path d="M 902.0 443.5 L 911.0 452.5 M 911.0 443.5 L 902.0 452.5" fill="none" stroke="#D64545" stroke-width="2.1" stroke-linecap="round"/>
-    <text x="918.0" y="451.5" class="sans not-txt">reject</text>
+    <path d="M 768.0 307.5 L 772.0 311.5 L 779.5 302.0" fill="none" stroke="#2D9B45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 765.0 329.0 C 771.0 329.0 770.0 339.0 775.0 341.0 C 770.0 343.0 771.0 353.0 765.0 353.0" fill="none" stroke="#9C8B97" stroke-width="1.15"/>
+    <text x="780.0" y="341.5" class="sans pruned-tag">PRUNED!</text>
+    <text x="780.0" y="353.5" class="sans micro" fill="#8B7A86">rank-2 miss</text>
+    <text x="768.0" y="376.0" class="sans" font-size="13" font-weight="700" fill="#556270">...</text>
+    <text x="24" y="446" class="sans panel-title">(b) Suffix &amp; Top-2 Both Miss → Tree Prune &amp; Stall (δ = 2)</text>
+    <text x="770" y="446" text-anchor="end" class="sans summary">2 tokens in 4 steps</text>
+    <text x="54.0" y="505.5" text-anchor="end" class="math row-lbl">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">4</tspan><tspan dy="-3"></tspan></text>
+    <text x="54.0" y="539.5" text-anchor="end" class="math row-lbl-muted">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">5</tspan><tspan dy="-3"></tspan></text>
+    <text x="54.0" y="566.5" text-anchor="end" class="math row-lbl-muted">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">5</tspan><tspan dy="-3"></tspan></text>
+    <text x="54.0" y="603.5" text-anchor="end" class="math row-lbl">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">5</tspan><tspan dy="-3"></tspan></text>
+    <text x="54.0" y="637.5" text-anchor="end" class="math row-lbl">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">6</tspan><tspan dy="-3"></tspan></text>
+    <text x="54.0" y="664.5" text-anchor="end" class="math row-lbl">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">7</tspan><tspan dy="-3"></tspan></text>
+    <path d="M 416.0 496.5 L 425.0 505.5 M 425.0 496.5 L 416.0 505.5" fill="none" stroke="#D64545" stroke-width="2.1" stroke-linecap="round"/>
+    <path d="M 413.0 523.0 C 419.0 523.0 418.0 546.5 423.0 548.5 C 418.0 550.5 419.0 574.0 413.0 574.0" fill="none" stroke="#9C8B97" stroke-width="1.15"/>
+    <text x="428.0" y="549.0" class="sans pruned-tag">PRUNED!</text>
+    <text x="428.0" y="561.0" class="sans micro" fill="#8B7A86">top-2 miss</text>
+    <text x="506.0" y="624.0" text-anchor="middle" class="sans micro" fill="#D64545">stall (0 tok)</text>
+    <path d="M 768.0 599.5 L 772.0 603.5 L 779.5 594.0" fill="none" stroke="#2D9B45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="551.0" y="650.0" text-anchor="end" class="sans micro" fill="#2E6B9E">Suffix (+2)</text>
+    <text x="768.0" y="636.0" class="sans" font-size="13" font-weight="700" fill="#556270">...</text>
+    <text x="768.0" y="663.0" class="sans" font-size="13" font-weight="700" fill="#556270">...</text>
+    <rect x="858.0" y="234.0" width="266.0" height="242.0" rx="12" fill="#FFFFFF" stroke="#2A2A2A" stroke-width="1.2"/>
+    <text x="991.0" y="255.0" text-anchor="middle" class="sans not-title">Notations</text>
+    <rect x="882.0" y="264.0" width="68" height="19" rx="5" fill="#6A7C8E"/>
+    <text x="916.0" y="277.0" text-anchor="middle" class="sans" font-size="9.2" font-weight="700" fill="#FFFFFF">P (26L)</text>
+    <rect x="957.0" y="264.0" width="68" height="19" rx="5" fill="#2E6B9E"/>
+    <text x="991.0" y="277.0" text-anchor="middle" class="sans" font-size="9.2" font-weight="700" fill="#FFFFFF">r=1 (28L)</text>
+    <rect x="1032.0" y="264.0" width="68" height="19" rx="5" fill="#1F828E"/>
+    <text x="1066.0" y="277.0" text-anchor="middle" class="sans" font-size="9.2" font-weight="700" fill="#FFFFFF">C@1 (24L)</text>
+    <rect x="919.5" y="289.0" width="68" height="19" rx="5" fill="#3E8E4B"/>
+    <text x="953.5" y="302.0" text-anchor="middle" class="sans" font-size="9.2" font-weight="700" fill="#FFFFFF">r=2 (28L)</text>
+    <rect x="994.5" y="289.0" width="68" height="19" rx="5" fill="#B37921"/>
+    <text x="1028.5" y="302.0" text-anchor="middle" class="sans" font-size="9.2" font-weight="700" fill="#FFFFFF">C@2 (24L)</text>
+    <text x="991.0" y="322.0" text-anchor="middle" class="sans not-sub">GLM-5.4 Stage (P + B + C = 78L / step)</text>
+    <line x1="872.0" y1="329.0" x2="1110.0" y2="329.0" stroke="#E3E8EE" stroke-width="1"/>
+    <rect x="871.6" y="337.6" width="50.8" height="23.8" rx="7.5" fill="none" stroke="#9E6612" stroke-width="1.5"/>
+    <rect x="874.0" y="340.0" width="46.0" height="19.0" rx="5.5" fill="#B37921"/>
+    <text x="897.0" y="353.1" text-anchor="middle" class="mono tok-w">Paris</text>
+    <line x1="923.0" y1="349.5" x2="946.0" y2="349.5" stroke="#9E6612" stroke-width="1.45" marker-end="url(#arr-acc)"/>
+    <text x="954.0" y="353.0" class="sans not-txt">accepted / committed</text>
+    <rect x="874.0" y="366.0" width="46.0" height="19.0" rx="5.5" fill="#FFFFFF" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3.5 2.3"/>
+    <text x="897.0" y="379.1" text-anchor="middle" class="mono tok-pruned">the</text>
+    <line x1="923.0" y1="375.5" x2="946.0" y2="375.5" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-pruned)"/>
+    <text x="954.0" y="379.0" class="sans not-txt">pruned branch</text>
+    <rect x="874.0" y="392.0" width="46.0" height="19.0" rx="5.5" fill="#90C0C7"/>
+    <text x="897.0" y="405.1" text-anchor="middle" class="mono tok-act">is</text>
+    <line x1="923.0" y1="401.5" x2="946.0" y2="401.5" stroke="#7D96AD" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-act)"/>
+    <text x="954.0" y="405.0" class="sans not-txt">active branch</text>
+    <line x1="876.0" y1="424.0" x2="918.0" y2="424.0" stroke="#2E6B9E" stroke-width="1.4" marker-end="url(#arr-suf)"/>
+    <text x="926.0" y="427.5" class="sans not-txt"><tspan font-weight="700">Suffix (+K): </tspan>suffix tree (δ = 0)</text>
+    <path d="M 878.0 447.5 L 882.0 451.5 L 889.5 442.0" fill="none" stroke="#2D9B45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="896.0" y="450.5" class="sans not-txt">accept</text>
+    <path d="M 966.0 442.5 L 975.0 451.5 M 975.0 442.5 L 966.0 451.5" fill="none" stroke="#D64545" stroke-width="2.1" stroke-linecap="round"/>
+    <text x="982.0" y="450.5" class="sans not-txt">reject</text>
   </g>
 </svg>

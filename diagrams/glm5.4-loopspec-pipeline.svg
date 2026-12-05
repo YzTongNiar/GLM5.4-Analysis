@@ -14,6 +14,7 @@
       .tok-sm { font-size: 9.2px; font-weight: 700; fill: #FFFFFF; }
       .tok-pruned { font-size: 10px; font-weight: 500; fill: #8B7A86; }
       .tok-act { font-size: 10px; font-weight: 700; fill: #263D52; }
+      .tok-suf-act { font-size: 10px; font-weight: 700; fill: #372859; }
       .micro { font-size: 9.5px; font-weight: 600; }
       .pruned-tag { font-size: 10.5px; font-weight: 700; fill: #8B7A86; }
       .not-title { font-size: 13px; font-weight: 700; fill: #1E242B; }
@@ -29,11 +30,14 @@
     <marker id="arr-act" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
       <path d="M 1 2 L 8 5 L 1 8 z" fill="#7D96AD"/>
     </marker>
-    <marker id="arr-lad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-      <path d="M 1 1.8 L 8.2 5 L 1 8.2 z" fill="#2E6B9E"/>
+    <marker id="arr-lad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M 1 1.6 L 8.3 5 L 1 8.4 z" fill="#2E6B9E"/>
     </marker>
-    <marker id="arr-suf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-      <path d="M 1 1.8 L 8.2 5 L 1 8.2 z" fill="#1F828E"/>
+    <marker id="arr-suf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M 1 1.6 L 8.3 5 L 1 8.4 z" fill="#2E6B9E"/>
+    </marker>
+    <marker id="arr-suf-act" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 1 1.8 L 8.2 5 L 1 8.2 z" fill="#2E6B9E"/>
     </marker>
     <marker id="arr-conf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
       <path d="M 1 1.8 L 8.2 5 L 1 8.2 z" fill="#C95B2B"/>
@@ -162,35 +166,35 @@
     <text x="54.0" y="221.5" text-anchor="end" class="math row-lbl">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">8</tspan><tspan dy="-3"></tspan></text>
     <rect x="768.0" y="80.0" width="288.0" height="214.0" rx="12" fill="#FFFFFF" stroke="#2A2A2A" stroke-width="1.2"/>
     <text x="912.0" y="101.0" text-anchor="middle" class="sans not-title">Notations</text>
-    <rect x="808.0" y="110.0" width="64" height="19" rx="5" fill="#6A7C8E"/>
-    <text x="840.0" y="123.0" text-anchor="middle" class="sans" font-size="9.5" font-weight="700" fill="#FFFFFF">P (26L)</text>
-    <rect x="880.0" y="110.0" width="64" height="19" rx="5" fill="#2E6B9E"/>
-    <text x="912.0" y="123.0" text-anchor="middle" class="sans" font-size="9.5" font-weight="700" fill="#FFFFFF">r=1 (28L)</text>
-    <rect x="952.0" y="110.0" width="64" height="19" rx="5" fill="#1F828E"/>
-    <text x="984.0" y="123.0" text-anchor="middle" class="sans" font-size="9.5" font-weight="700" fill="#FFFFFF">C@1 (24L)</text>
-    <rect x="844.0" y="135.0" width="64" height="19" rx="5" fill="#3E8E4B"/>
-    <text x="876.0" y="148.0" text-anchor="middle" class="sans" font-size="9.5" font-weight="700" fill="#FFFFFF">r=2 (28L)</text>
-    <rect x="916.0" y="135.0" width="64" height="19" rx="5" fill="#B37921"/>
-    <text x="948.0" y="148.0" text-anchor="middle" class="sans" font-size="9.5" font-weight="700" fill="#FFFFFF">C@2 (24L)</text>
+    <rect x="803.0" y="110.0" width="68" height="19" rx="5" fill="#6A7C8E"/>
+    <text x="837.0" y="123.0" text-anchor="middle" class="sans" font-size="9.2" font-weight="700" fill="#FFFFFF">P (26L)</text>
+    <rect x="878.0" y="110.0" width="68" height="19" rx="5" fill="#2E6B9E"/>
+    <text x="912.0" y="123.0" text-anchor="middle" class="sans" font-size="9.2" font-weight="700" fill="#FFFFFF">r=1 (28L)</text>
+    <rect x="953.0" y="110.0" width="68" height="19" rx="5" fill="#1F828E"/>
+    <text x="987.0" y="123.0" text-anchor="middle" class="sans" font-size="9.2" font-weight="700" fill="#FFFFFF">C@1 (24L)</text>
+    <rect x="840.5" y="135.0" width="68" height="19" rx="5" fill="#3E8E4B"/>
+    <text x="874.5" y="148.0" text-anchor="middle" class="sans" font-size="9.2" font-weight="700" fill="#FFFFFF">r=2 (28L)</text>
+    <rect x="915.5" y="135.0" width="68" height="19" rx="5" fill="#B37921"/>
+    <text x="949.5" y="148.0" text-anchor="middle" class="sans" font-size="9.2" font-weight="700" fill="#FFFFFF">C@2 (24L)</text>
     <text x="912.0" y="168.0" text-anchor="middle" class="sans not-sub">GLM-5.4 Stage (P + B + C = 78L / step)</text>
     <line x1="782.0" y1="175.0" x2="1042.0" y2="175.0" stroke="#E3E8EE" stroke-width="1"/>
-    <rect x="783.6" y="183.6" width="50.8" height="23.8" rx="7.5" fill="none" stroke="#9E6612" stroke-width="1.5"/>
-    <rect x="786.0" y="186.0" width="46.0" height="19.0" rx="5.5" fill="#B37921"/>
-    <text x="809.0" y="199.1" text-anchor="middle" class="mono tok-w">Paris</text>
-    <line x1="835.0" y1="195.5" x2="858.0" y2="195.5" stroke="#9E6612" stroke-width="1.45" marker-end="url(#arr-acc)"/>
-    <text x="866.0" y="199.0" class="sans not-txt">accepted / committed</text>
-    <rect x="786.0" y="212.0" width="46.0" height="19.0" rx="5.5" fill="#FFFFFF" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3.5 2.3"/>
-    <text x="809.0" y="225.1" text-anchor="middle" class="mono tok-pruned">the</text>
-    <line x1="835.0" y1="221.5" x2="858.0" y2="221.5" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-pruned)"/>
-    <text x="866.0" y="225.0" class="sans not-txt">pruned branch</text>
-    <rect x="786.0" y="238.0" width="46.0" height="19.0" rx="5.5" fill="#90C0C7"/>
-    <text x="809.0" y="251.1" text-anchor="middle" class="mono tok-act">is</text>
-    <line x1="835.0" y1="247.5" x2="858.0" y2="247.5" stroke="#7D96AD" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-act)"/>
-    <text x="866.0" y="251.0" class="sans not-txt">active branch</text>
-    <path d="M 790.0 271.5 L 794.0 275.5 L 801.5 266.0" fill="none" stroke="#2D9B45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="808.0" y="274.5" class="sans not-txt">accept</text>
-    <path d="M 878.0 266.5 L 887.0 275.5 M 887.0 266.5 L 878.0 275.5" fill="none" stroke="#D64545" stroke-width="2.1" stroke-linecap="round"/>
-    <text x="894.0" y="274.5" class="sans not-txt">reject</text>
+    <rect x="781.6" y="183.6" width="50.8" height="23.8" rx="7.5" fill="none" stroke="#9E6612" stroke-width="1.5"/>
+    <rect x="784.0" y="186.0" width="46.0" height="19.0" rx="5.5" fill="#B37921"/>
+    <text x="807.0" y="199.1" text-anchor="middle" class="mono tok-w">Paris</text>
+    <line x1="833.0" y1="195.5" x2="856.0" y2="195.5" stroke="#9E6612" stroke-width="1.45" marker-end="url(#arr-acc)"/>
+    <text x="864.0" y="199.0" class="sans not-txt">accepted / committed</text>
+    <rect x="784.0" y="212.0" width="46.0" height="19.0" rx="5.5" fill="#FFFFFF" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3.5 2.3"/>
+    <text x="807.0" y="225.1" text-anchor="middle" class="mono tok-pruned">the</text>
+    <line x1="833.0" y1="221.5" x2="856.0" y2="221.5" stroke="#9C8B97" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-pruned)"/>
+    <text x="864.0" y="225.0" class="sans not-txt">pruned branch</text>
+    <rect x="784.0" y="238.0" width="46.0" height="19.0" rx="5.5" fill="#90C0C7"/>
+    <text x="807.0" y="251.1" text-anchor="middle" class="mono tok-act">is</text>
+    <line x1="833.0" y1="247.5" x2="856.0" y2="247.5" stroke="#7D96AD" stroke-width="1.1" stroke-dasharray="3 2.2" marker-end="url(#arr-act)"/>
+    <text x="864.0" y="251.0" class="sans not-txt">active branch</text>
+    <path d="M 788.0 271.5 L 792.0 275.5 L 799.5 266.0" fill="none" stroke="#2D9B45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="806.0" y="274.5" class="sans not-txt">accept</text>
+    <path d="M 876.0 266.5 L 885.0 275.5 M 885.0 266.5 L 876.0 275.5" fill="none" stroke="#D64545" stroke-width="2.1" stroke-linecap="round"/>
+    <text x="892.0" y="274.5" class="sans not-txt">reject</text>
     <text x="24" y="332" class="sans panel-title">(b) LoopSpec on GLM-5.4 (d<tspan font-size="10" dy="2">1</tspan><tspan dy="-2"> = 1, R = 2, no d</tspan><tspan font-size="10" dy="2">2</tspan><tspan dy="-2">)</tspan></text>
     <text x="946" y="332" text-anchor="end" class="sans summary">3 tokens in 5 steps (390L; accept: 1 step, reject: 2 steps)</text>
     <text x="54.0" y="391.5" text-anchor="end" class="math row-lbl">x<tspan class="sans" font-style="normal" font-size="9.5" dy="3">6</tspan><tspan dy="-3"></tspan></text>
